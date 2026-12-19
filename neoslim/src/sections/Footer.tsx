@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
-import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight, Calendar } from 'lucide-react';
 import { SovereignBrandMark } from '../components/SovereignBrandMark';
 
 const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -71,6 +71,13 @@ export function Footer() {
               >
                 <Linkedin className="h-4 w-4 text-[#c5a059]" aria-hidden="true" />
                 LinkedIn
+              </a>
+              <a
+                href="mailto:neoslim.dev@gmail.com?subject=Appel%20D%C3%A9couverte%20(15%20min)%20%E2%80%94%20Stepping%20Stones"
+                className="btn-ghost inline-flex h-12 items-center justify-center gap-2 px-6 text-sm"
+              >
+                <Calendar className="h-4 w-4 text-[#c5a059]" aria-hidden="true" />
+                Réserver un appel (15 min)
               </a>
             </div>
           </motion.div>

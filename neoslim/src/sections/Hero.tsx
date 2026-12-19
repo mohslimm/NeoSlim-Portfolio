@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react';
 import { ScrambleText } from '../components/ScrambleText';
 import { allProjects } from '../data/projectsData';
 
@@ -124,6 +124,14 @@ export function Hero() {
           </a>
           <a href="#contact" className="btn-ghost h-12 px-7 text-sm">
             {language === 'fr' ? 'Me contacter' : 'Get in touch'}
+          </a>
+          <a
+            href="/cv.pdf"
+            download="Mohamed_Slimani_CV.pdf"
+            className="btn-ghost inline-flex h-12 items-center justify-center gap-2 px-6 text-sm"
+          >
+            <FileText className="h-4 w-4 text-[#c5a059]" aria-hidden="true" />
+            {language === 'fr' ? 'Mon CV' : 'Resume'}
           </a>
         </motion.div>
 

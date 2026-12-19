@@ -15,6 +15,7 @@ const Portfolio = lazy(() => import('./sections/Portfolio').then(module => ({ de
 const Approach = lazy(() => import('./sections/Approach').then(module => ({ default: module.Approach })));
 const Skills = lazy(() => import('./sections/Skills').then(module => ({ default: module.Skills })));
 const MonetizedOffers = lazy(() => import('./sections/MonetizedOffers').then(module => ({ default: module.MonetizedOffers })));
+const Testimonials = lazy(() => import('./sections/Testimonials').then(module => ({ default: module.Testimonials })));
 const Footer = lazy(() => import('./sections/Footer').then(module => ({ default: module.Footer })));
 const ProjectsPage = lazy(() => import('./sections/ProjectsPage').then(module => ({ default: module.ProjectsPage })));
 const AdminLogin = lazy(() => import('./sections/AdminLogin').then(module => ({ default: module.AdminLogin })));
@@ -59,6 +60,7 @@ function MainPage() {
       <Portfolio />
       <Approach />
       <Skills />
+      <Testimonials />
       <MonetizedOffers />
       <Footer />
     </main>

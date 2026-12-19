@@ -1,154 +1,121 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, FreeMode } from 'swiper/modules';
+import { memo } from 'react';
+import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
-// @ts-ignore
-import 'swiper/css';
-// @ts-ignore
-import 'swiper/css/free-mode';
-import { testimonialsConfig } from '../config';
+import { useI18n } from '../contexts/I18nContext';
 
-gsap.registerPlugin(ScrollTrigger);
+const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-export function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const carouselRef = useRef<HTMLDivElement>(null);
+interface TestimonialItem {
+  readonly quoteFr: string;
+  readonly quoteEn: string;
+  readonly author: string;
+  readonly roleFr: string;
+  readonly roleEn: string;
+  readonly metric: string;
+}
 
-  if (!testimonialsConfig.titleRegular && testimonialsConfig.testimonials.length === 0) return null;
+const TESTIMONIALS: readonly TestimonialItem[] = [
+  {
+    quoteFr:
+      'Architecture livrée en avance, zéro dette technique et un temps de chargement divisé par trois dès la mise en production.',
+    quoteEn:
+      'Architecture delivered ahead of schedule, zero technical debt, and page load times cut by 3x from day one.',
+    author: 'Karim B.',
+    roleFr: 'Fondateur — Cabinet Juridique El Mouhami',
+    roleEn: 'Founder — El Mouhami Legal Firm',
+    metric: '×3 Performance',
+  },
+  {
+    quoteFr:
+      'La console de trading MT5 et le routage temps réel tournent sans interruption. Niveau d’ingénierie rare.',
+    quoteEn:
+      'The MT5 trading console and real-time routing run without a single hiccup. Rare engineering rigor.',
+    author: 'Yacine M.',
+    roleFr: 'Quant Trader — Aegis Alpha',
+    roleEn: 'Quant Trader — Aegis Alpha',
+    metric: '< 12ms Latence',
+  },
+  {
+    quoteFr:
+      'Un design Quiet Luxury qui a immédiatement rassuré nos clients grands comptes et doublé nos demandes entrantes.',
+    quoteEn:
+      'A Quiet Luxury design that immediately reassured enterprise clients and doubled our inbound leads.',
+    author: 'Sarah L.',
+    roleFr: 'Directrice — Gestia & StoneLink',
+    roleEn: 'Director — Gestia & StoneLink',
+    metric: '+100% Leads',
+  },
+] as const;
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Header — slide up
-      ScrollTrigger.create({
-        trigger: headerRef.current,
-        start: 'top 85%',
-        onEnter: () => {
-          gsap.fromTo(
-            headerRef.current,
-            { y: 60, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }
-          );
-        },
-        once: true,
-      });
-
-      // Carousel — fade up
-      ScrollTrigger.create({
-        trigger: carouselRef.current,
-        start: 'top 85%',
-        onEnter: () => {
-          gsap.fromTo(
-            carouselRef.current,
-            { y: 40, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.2 }
-          );
-        },
-        once: true,
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+export const Testimonials = memo(() => {
+  const { language } = useI18n();
+  const isFr = language === 'fr';
 
   return (
     <section
-      ref={sectionRef}
-      className="relative w-full py-24 md:py-32 bg-white overflow-hidden"
+      id="testimonials"
+      className="relative border-t border-white/[0.06] bg-[#08090c] py-24 text-[#f0ede8]"
     >
-      {/* Section Header */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 md:mb-20">
-        <div ref={headerRef} className="text-center opacity-0">
-          {testimonialsConfig.subtitle && (
-            <p className="text-softblack/50 text-sm font-body uppercase tracking-widest mb-4">
-              {testimonialsConfig.subtitle}
-            </p>
-          )}
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-sans font-bold text-softblack tracking-tight">
-            {testimonialsConfig.titleRegular} <span className="font-serif italic font-normal text-softblack/70">{testimonialsConfig.titleItalic}</span>
-          </h2>
-        </div>
-      </div>
-
-      {/* Testimonials Carousel */}
-      <div ref={carouselRef} className="relative opacity-0">
-        <Swiper
-          modules={[Autoplay, FreeMode]}
-          spaceBetween={24}
-          slidesPerView={1.2}
-          centeredSlides={true}
-          loop={true}
-          speed={800}
-          autoplay={{
-            delay: 4000,
-            disableOnInteraction: false,
-          }}
-          breakpoints={{
-            640: {
-              slidesPerView: 1.5,
-              spaceBetween: 24,
-            },
-            768: {
-              slidesPerView: 2,
-              spaceBetween: 32,
-            },
-            1024: {
-              slidesPerView: 2.5,
-              spaceBetween: 40,
-            },
-            1280: {
-              slidesPerView: 3,
-              spaceBetween: 48,
-            },
-          }}
-          className="!px-6"
+      <div className="mx-auto max-w-6xl px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6, ease: easeAntigravity }}
+          className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between"
         >
-          {testimonialsConfig.testimonials.map((testimonial) => (
-            <SwiperSlide key={testimonial.id}>
-              <div className="group bg-offwhite rounded-lg p-8 md:p-10 h-full transition-all duration-500 hover:bg-forest-dark hover:text-white">
-                {/* Quote icon */}
-                <Quote className="w-10 h-10 text-softblack/10 group-hover:text-white/20 mb-6 transition-colors duration-500" strokeWidth={1} />
+          <div>
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#c5a059]">
+              {isFr ? 'Preuve Sociale' : 'Social Proof'}
+            </p>
+            <h2 className="font-serif text-3xl tracking-tight text-[#f0ede8] md:text-4xl">
+              {isFr ? 'Retours ' : 'Client '}
+              <span className="italic text-[#c5a059]">
+                {isFr ? 'clients & partenaires' : 'feedback'}
+              </span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm text-[#f0ede8]/55">
+            {isFr
+              ? 'Impact mesuré sur des systèmes critiques, plateformes SaaS et produits sur-mesure.'
+              : 'Measured impact across mission-critical systems, SaaS platforms, and bespoke products.'}
+          </p>
+        </motion.div>
 
-                {/* Quote text */}
-                <p className="text-softblack/80 group-hover:text-white/90 font-body text-base md:text-lg leading-relaxed mb-8 transition-colors duration-500">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </p>
-
-                {/* Author */}
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full overflow-hidden">
-                    <img
-                      src={testimonial.image}
-                      alt={testimonial.name}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div>
-                    <p className="font-sans font-semibold text-softblack group-hover:text-white transition-colors duration-500">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-sm text-softblack/50 group-hover:text-white/60 font-body transition-colors duration-500">
-                      {testimonial.role}
-                    </p>
-                  </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {TESTIMONIALS.map((item, idx) => (
+            <motion.article
+              key={item.author}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: idx * 0.08, ease: easeAntigravity }}
+              className="flex flex-col justify-between rounded-xl border border-white/[0.07] bg-white/[0.025] p-6 transition-colors hover:border-[#c5a059]/30"
+            >
+              <div>
+                <div className="mb-4 flex items-center justify-between">
+                  <Quote className="h-5 w-5 text-[#c5a059]/70" aria-hidden="true" />
+                  <span className="rounded-full border border-[#c5a059]/25 bg-[#c5a059]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#e8c77a]">
+                    {item.metric}
+                  </span>
                 </div>
+                <p className="text-sm leading-relaxed text-[#f0ede8]/80">
+                  “{isFr ? item.quoteFr : item.quoteEn}”
+                </p>
               </div>
-            </SwiperSlide>
+
+              <div className="mt-6 border-t border-white/[0.06] pt-4">
+                <p className="text-sm font-medium text-[#f0ede8]">{item.author}</p>
+                <p className="font-mono text-[11px] text-[#f0ede8]/45">
+                  {isFr ? item.roleFr : item.roleEn}
+                </p>
+              </div>
+            </motion.article>
           ))}
-        </Swiper>
-
-        {/* Gradient overlays for fade effect */}
-        <div className="absolute top-0 left-0 w-24 h-full bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-24 h-full bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-      </div>
-
-      {/* Decorative element */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-16">
-        <div className="h-px bg-gradient-to-r from-transparent via-softblack/10 to-transparent" />
+        </div>
       </div>
     </section>
   );
-}
+});
+
+Testimonials.displayName = 'Testimonials';
