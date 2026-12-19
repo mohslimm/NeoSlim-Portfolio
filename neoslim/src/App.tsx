@@ -6,25 +6,20 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { useLenis } from './hooks/useLenis';
 import { Navigation } from './sections/Navigation';
 import { Hero } from './sections/Hero';
-import { MonetizedOffers } from './sections/MonetizedOffers';
-import { Skills } from './sections/Skills';
-import { Portfolio } from './sections/Portfolio';
-import { Approach } from './sections/Approach';
-import { Footer } from './sections/Footer';
 import { ClientMarquee } from './components/ClientMarquee';
 import { ArchitectureConsole } from './components/ArchitectureConsole';
-import { SovereignLoader } from './components/SovereignLoader';
 import './App.css';
 
-// Lazy load heavy page views to optimize initial bundle size & load speed
+// Lazy load below-the-fold sections & heavy page views for instant first paint
+const Portfolio = lazy(() => import('./sections/Portfolio').then(module => ({ default: module.Portfolio })));
+const Approach = lazy(() => import('./sections/Approach').then(module => ({ default: module.Approach })));
+const Skills = lazy(() => import('./sections/Skills').then(module => ({ default: module.Skills })));
+const MonetizedOffers = lazy(() => import('./sections/MonetizedOffers').then(module => ({ default: module.MonetizedOffers })));
+const Footer = lazy(() => import('./sections/Footer').then(module => ({ default: module.Footer })));
 const ProjectsPage = lazy(() => import('./sections/ProjectsPage').then(module => ({ default: module.ProjectsPage })));
 const AdminLogin = lazy(() => import('./sections/AdminLogin').then(module => ({ default: module.AdminLogin })));
 const AdminDashboard = lazy(() => import('./sections/AdminDashboard').then(module => ({ default: module.AdminDashboard })));
 
-// Grain Overlay Component
-function GrainOverlay() {
-  return <div className="grain-overlay" aria-hidden="true" />;
-}
 
 // Scroll Progress Indicator
 function ScrollProgress() {
@@ -115,11 +110,6 @@ export function App() {
   useLenis(); // Connects Lenis smooth scroll to master GSAP ticker!
 
   // The intro loader only runs on the first visit of a session — no 3s tax on every navigation.
-  const [hasLoaded, setHasLoaded] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return sessionStorage.getItem('ss-intro-played') === '1';
-  });
-
   useEffect(() => {
     document.title = 'Mohamed Slimani — Architecte logiciel & fondateur de Stepping Stones Agency';
     const meta = document.querySelector('meta[name="description"]');
@@ -142,19 +132,8 @@ export function App() {
           Passer au contenu principal
         </a>
 
-        {/* Ambient texture */}
-        <GrainOverlay />
+        {/* Scroll progress */}
         <ScrollProgress />
-
-        {/* Intro loader (first visit only) */}
-        {!hasLoaded && (
-          <SovereignLoader
-            onComplete={() => {
-              sessionStorage.setItem('ss-intro-played', '1');
-              setHasLoaded(true);
-            }}
-          />
-        )}
 
         {/* Core Application View */}
         <Suspense fallback={
