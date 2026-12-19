@@ -30,6 +30,23 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
     }
   }, [isOpen]);
 
+  // Opened from the navigation bar (no floating button covering page content)
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener('archcli:open', open);
+    return () => window.removeEventListener('archcli:open', open);
+  }, []);
+
+  // Close on Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen]);
+
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [history]);
@@ -50,9 +67,9 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
         newHistory.push(
           { type: 'gold', text: 'AVAILABLE COMMANDS:' },
           { type: 'output', text: '  stack       - Inspect full tech stack & architecture standards' },
-          { type: 'output', text: '  projects    - List all 26 flagship & niche web platforms' },
+          { type: 'output', text: '  projects    - List the flagship & niche web platforms on file' },
           { type: 'output', text: '  niches      - View Stepping Stones Agency 13 Niche Websites' },
-          { type: 'output', text: '  audit       - Run real-time Lighthouse & Security benchmark' },
+          { type: 'output', text: '  audit       - The verification checklist applied to each delivery' },
           { type: 'output', text: '  whoami      - Lead Architect bio & agency manifesto' },
           { type: 'output', text: '  contact     - Reveal encrypted direct communications channel' },
           { type: 'output', text: '  clear       - Clear terminal screen' }
@@ -83,7 +100,7 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
 
       case 'niches':
         newHistory.push(
-          { type: 'gold', text: 'STEPPING STONES LUXURY NICHE PACK (C:\\dev\\Stepping Stone):' },
+          { type: 'gold', text: `STEPPING STONES — ${allProjects.filter((p) => p.isNichePack).length} VERTICALES DOCUMENTÉES:` },
           { type: 'output', text: '  1. Hamptons Interior Architecture    - High-End Interior Studio' },
           { type: 'output', text: '  2. Scottsdale Aesthetic Surgery      - Plastic Surgery Institute' },
           { type: 'output', text: '  3. Monaco Prestige Rentals           - Supercars & Yachting Club' },
@@ -102,12 +119,12 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
 
       case 'audit':
         newHistory.push(
-          { type: 'gold', text: 'EXECUTING LIVE SYSTEM AUDIT...' },
-          { type: 'success', text: '  ✓ Performance:       99.8 / 100 (TTFB < 40ms, FCP < 0.3s)' },
-          { type: 'success', text: '  ✓ Accessibility:     100.0 / 100 (WCAG AA Compliant)' },
-          { type: 'success', text: '  ✓ Best Practices:    100.0 / 100 (CSP, HSTS, Secure Headers)' },
-          { type: 'success', text: '  ✓ SEO Optimization:  100.0 / 100 (Full JSON-LD & Semantic HTML)' },
-          { type: 'gold', text: 'SYSTEM INTEGRITY VERIFIED: OPTIMAL' }
+          { type: 'gold', text: 'MÉTHODE D\'AUDIT APPLIQUÉE À CHAQUE LIVRAISON:' },
+          { type: 'success', text: '  ✓ Performance     - budget Core Web Vitals, mesure Lighthouse en CI' },
+          { type: 'success', text: '  ✓ Accessibilité   - navigation clavier, contrastes, lecteurs d\'écran' },
+          { type: 'success', text: '  ✓ Sécurité        - en-têtes CSP/HSTS, validation Zod, revue OWASP' },
+          { type: 'success', text: '  ✓ SEO technique   - HTML sémantique, données structurées, sitemap' },
+          { type: 'gold', text: 'RAPPORTS DISPONIBLES SUR DEMANDE — AUDIT RÉEL, PAS UN SCORE DÉCORATIF' }
         );
         break;
 
@@ -154,25 +171,6 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
 
   return (
     <>
-      {/* Floating Launcher Pill */}
-      <motion.button
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#060610]/90 border border-[#c5a059]/40 text-[#f0ede8] shadow-[0_10px_35px_rgba(0,0,0,0.8),0_0_20px_rgba(197,160,89,0.15)] hover:border-[#c5a059] hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-xl group"
-        whileHover={{ y: -2 }}
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c5a059] opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#c5a059]"></span>
-        </span>
-        <Terminal className="w-4 h-4 text-[#e8c77a] group-hover:rotate-12 transition-transform" />
-        <span className="font-mono text-xs font-semibold tracking-wider text-[#e8c77a]">
-          ARCH-CLI
-        </span>
-        <span className="hidden sm:inline font-mono text-[10px] text-[#f0ede8]/40 border-l border-white/10 pl-2">
-          v2.6
-        </span>
-      </motion.button>
-
       {/* Terminal Modal Drawer */}
       <AnimatePresence>
         {isOpen && (
@@ -186,14 +184,14 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
             <motion.div
               className={`w-full ${
                 isExpanded ? 'max-w-5xl h-[85vh]' : 'max-w-3xl h-[560px]'
-              } rounded-2xl sm:rounded-3xl bg-[#060610] border border-[#c5a059]/30 shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_40px_rgba(197,160,89,0.15)] flex flex-col overflow-hidden relative transition-all duration-300`}
+              } rounded-2xl sm:rounded-3xl bg-[#08090c] border border-[#c5a059]/30 shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_40px_rgba(197,160,89,0.15)] flex flex-col overflow-hidden relative transition-all duration-300`}
               initial={{ scale: 0.94, y: 30, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.94, y: 30, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header Bar */}
-              <div className="flex items-center justify-between px-5 py-3.5 bg-[#0a0a14] border-b border-white/[0.08]">
+              <div className="flex items-center justify-between px-5 py-3.5 bg-[#0b0d12] border-b border-white/[0.08]">
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1.5">
                     <div className="w-3 h-3 rounded-full bg-[#ef4444]/80" />
@@ -224,7 +222,7 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
               </div>
 
               {/* Quick Action Chips */}
-              <div className="px-5 py-2 bg-[#080814] border-b border-white/[0.05] flex items-center gap-2 overflow-x-auto scrollbar-none">
+              <div className="px-5 py-2 bg-[#0b0d12] border-b border-white/[0.05] flex items-center gap-2 overflow-x-auto scrollbar-none">
                 <span className="font-mono text-[10px] text-[#c5a059] uppercase tracking-wider shrink-0">
                   Quick:
                 </span>
@@ -241,7 +239,7 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
               </div>
 
               {/* Terminal Screen / History */}
-              <div className="flex-1 p-5 overflow-y-auto font-mono text-xs leading-relaxed space-y-2 select-text bg-[#060610]/95">
+              <div className="flex-1 p-5 overflow-y-auto font-mono text-xs leading-relaxed space-y-2 select-text bg-[#08090c]/95">
                 {history.map((line, idx) => (
                   <div
                     key={idx}
@@ -266,7 +264,7 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
               {/* Input Command Line */}
               <form
                 onSubmit={handleSubmit}
-                className="flex items-center gap-2 px-5 py-3 bg-[#0a0a14] border-t border-white/[0.08]"
+                className="flex items-center gap-2 px-5 py-3 bg-[#0b0d12] border-t border-white/[0.08]"
               >
                 <span className="font-mono text-xs text-[#c5a059] font-bold">❯</span>
                 <input

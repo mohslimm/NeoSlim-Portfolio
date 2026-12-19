@@ -1,10 +1,10 @@
-import { useRef, useState, memo } from 'react';
+import { useState, useEffect, memo } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Star, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Star, ArrowUpRight, Play, X } from 'lucide-react';
 import type { ProjectItem } from '../data/projectsData';
-import { playChime, playClick } from '../lib/soundFx';
 import { preloadProjectsPage } from '../lib/preload';
+import { categoryLabel } from '../lib/labels';
 
 interface AwwwardsProjectCardProps {
   project: ProjectItem;
@@ -17,171 +17,136 @@ const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const AwwwardsProjectCard = memo(
   ({ project, index, language, viewProjectLabel }: AwwwardsProjectCardProps) => {
-    const cardRef = useRef<HTMLDivElement>(null);
-    const [isHovered, setIsHovered] = useState(false);
+    const [showVideo, setShowVideo] = useState(false);
 
-    // Mouse coordinates relative to card (0 to 1)
-    const mouseX = useMotionValue(0.5);
-    const mouseY = useMotionValue(0.5);
-
-    // 3D Tilt Spring transforms
-    const springConfig = { stiffness: 260, damping: 24, mass: 0.6 };
-    const rotateX = useSpring(useTransform(mouseY, [0, 1], [6, -6]), springConfig);
-    const rotateY = useSpring(useTransform(mouseX, [0, 1], [-6, 6]), springConfig);
-
-    // Specular Glare position
-    const glareX = useTransform(mouseX, [0, 1], ['10%', '90%']);
-    const glareY = useTransform(mouseY, [0, 1], ['10%', '90%']);
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!cardRef.current) return;
-      const rect = cardRef.current.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-      mouseX.set(x);
-      mouseY.set(y);
-    };
-
-    const handleMouseEnter = () => {
-      setIsHovered(true);
-      playChime();
-    };
-
-    const handleMouseLeave = () => {
-      setIsHovered(false);
-      mouseX.set(0.5);
-      mouseY.set(0.5);
-    };
+    useEffect(() => {
+      if (!showVideo) return;
+      const onKey = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') setShowVideo(false);
+      };
+      document.addEventListener('keydown', onKey);
+      return () => document.removeEventListener('keydown', onKey);
+    }, [showVideo]);
 
     return (
       <motion.article
         layout
-        initial={{ opacity: 0, scale: 0.94, y: 30 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.94, y: -20 }}
-        transition={{
-          duration: 0.5,
-          ease: easeAntigravity,
-          delay: Math.min(index * 0.05, 0.4),
-        }}
-        className="relative perspective-[1200px]"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.97 }}
+        transition={{ duration: 0.45, ease: easeAntigravity, delay: Math.min(index * 0.04, 0.28) }}
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b0d12] transition-colors duration-300 hover:border-[#c5a059]/35"
       >
-        <motion.div
-          ref={cardRef}
-          onMouseMove={handleMouseMove}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-          style={{
-            rotateX,
-            rotateY,
-            transformStyle: 'preserve-3d',
-          }}
-          className="relative h-full flex flex-col rounded-2xl overflow-hidden bg-[#090a18]/90 border border-white/[0.08] hover:border-[#c5a059]/60 hover:shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_35px_rgba(197,160,89,0.18)] transition-all duration-300 group"
-        >
-          {/* Specular Radial Gold Glare Overlay */}
-          <motion.div
-            className="absolute inset-0 z-30 pointer-events-none transition-opacity duration-300"
-            style={{
-              opacity: isHovered ? 1 : 0,
-              background: useTransform(
-                [glareX, glareY],
-                ([gx, gy]) =>
-                  `radial-gradient(circle 350px at ${gx} ${gy}, rgba(232, 199, 122, 0.16) 0%, rgba(197, 160, 89, 0.04) 40%, transparent 80%)`
-              ),
+        {/* Media */}
+        <div className="relative aspect-[16/10] overflow-hidden bg-[#08090c]">
+          <img
+            src={project.image}
+            alt=""
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = '/projects/aegis-alpha-mt5-cover.svg';
             }}
           />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d12] via-[#0b0d12]/10 to-transparent" />
 
-          {/* Top Image Media Container */}
-          <div className="relative aspect-[16/10] overflow-hidden bg-[#070712] select-none">
-            {/* Dark Ambient Vignette */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090a18] via-transparent to-black/30 z-10 pointer-events-none" />
-
-            <motion.img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
-              loading="lazy"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = '/projects/aegis-alpha-mt5-cover.svg';
-              }}
-            />
-
-            {/* Antigravity Score Badge */}
-            <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#060610]/85 border border-[#c5a059]/40 backdrop-blur-md shadow-lg">
-              <Star className="w-3 h-3 text-[#e8c77a] fill-[#e8c77a]" />
-              <span className="font-mono text-xs font-bold text-[#e8c77a]">
-                {project.antigravityScore}%
+          <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+            <span className="rounded-full border border-white/10 bg-black/55 px-2.5 py-1 font-mono text-[10px] tracking-wide text-[#edeae4] backdrop-blur-sm">
+              {project.year}
+            </span>
+            {project.isFlagship && (
+              <span className="rounded-full bg-[#c5a059] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#17120a]">
+                Flagship
               </span>
-            </div>
-
-            {/* Year & Category Badge */}
-            <div className="absolute top-3.5 left-3.5 z-20 flex items-center gap-2">
-              <span className="font-mono text-[10px] text-[#f0ede8]/90 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15">
-                {project.year}
-              </span>
-              {project.isFlagship && (
-                <span className="font-mono text-[9px] font-bold text-black px-2 py-0.5 rounded-full bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#e8c77a] uppercase tracking-wider shadow">
-                  Flagship
-                </span>
-              )}
-            </div>
+            )}
           </div>
 
-          {/* Card Body Information */}
-          <div className="p-6 flex-1 flex flex-col justify-between relative z-20">
-            <div>
-              {/* Category Pill */}
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[10px] text-[#c5a059] uppercase tracking-[0.2em]">
-                  {project.category}
-                </span>
-                <span className="font-mono text-[10px] text-white/30">
-                  #{project.id}
-                </span>
-              </div>
+          <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/55 px-2.5 py-1 backdrop-blur-sm">
+              <Star className="h-3 w-3 fill-[#e0c48f] text-[#e0c48f]" aria-hidden="true" />
+              <span className="font-mono text-[10px] text-[#edeae4]">{project.antigravityScore}</span>
+            </span>
 
-              {/* Title with Editorial Serif Display */}
-              <h3 className="font-display text-2xl font-light text-[#f0ede8] mb-2.5 group-hover:text-[#e8c77a] transition-colors leading-snug">
-                {project.title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-white/60 text-xs font-light leading-relaxed mb-4 line-clamp-2">
-                {language === 'fr' ? project.descriptionFr : project.descriptionEn}
-              </p>
-            </div>
-
-            <div>
-              {/* Technical Tags */}
-              <div className="flex flex-wrap gap-1.5 mb-5">
-                {project.tags.slice(0, 3).map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 text-[10px] font-mono text-white/70 bg-white/[0.03] border border-white/[0.08] rounded-md"
-                  >
-                    {tag}
-                  </span>
-                ))}
-                {project.tags.length > 3 && (
-                  <span className="px-1.5 py-0.5 text-[10px] font-mono text-[#c5a059] bg-[#c5a059]/10 rounded-md">
-                    +{project.tags.length - 3}
-                  </span>
-                )}
-              </div>
-
-              {/* Magnetic Luxury CTA Button */}
-              <Link
-                to={`/projects/${project.id}`}
-                onClick={playClick}
-                onMouseEnter={preloadProjectsPage}
-                className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-mono text-[#f0ede8] bg-white/[0.03] hover:bg-gradient-to-r hover:from-[#B8924A] hover:via-[#c5a059] hover:to-[#D4B57A] hover:text-[#120d02] hover:font-semibold border border-white/10 hover:border-[#c5a059] transition-all duration-300 shadow-sm group/btn"
+            {project.videoUrl && (
+              <button
+                type="button"
+                onClick={() => setShowVideo(true)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#edeae4] px-3 py-1.5 font-mono text-[10px] font-medium text-[#17120a] transition-colors hover:bg-white"
               >
-                <span>{viewProjectLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-              </Link>
+                <Play className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+                {language === 'fr' ? 'Démo' : 'Demo'}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Body */}
+        <div className="flex flex-1 flex-col p-5">
+          <p className="eyebrow mb-2 text-[10px] text-[#8f8d86]">{categoryLabel(project.category, language)}</p>
+
+          <h3 className="mb-2 font-sans text-[17px] font-medium leading-snug tracking-tight text-[#edeae4] transition-colors group-hover:text-[#e0c48f]">
+            {project.title}
+          </h3>
+
+          <p className="mb-4 line-clamp-2 text-[13px] font-light leading-relaxed text-[#a8a59d]">
+            {language === 'fr' ? project.descriptionFr : project.descriptionEn}
+          </p>
+
+          <div className="mb-5 flex flex-wrap gap-1.5">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span key={tag} className="chip">
+                {tag}
+              </span>
+            ))}
+            {project.tags.length > 3 && (
+              <span className="inline-flex items-center px-1 font-mono text-[10px] text-[#c5a059]">
+                +{project.tags.length - 3}
+              </span>
+            )}
+          </div>
+
+          <Link
+            to={`/projects/${project.id}`}
+            onMouseEnter={preloadProjectsPage}
+            className="mt-auto inline-flex items-center justify-between border-t border-white/[0.07] pt-3 text-[12.5px] text-[#c3c0b8] transition-colors hover:text-[#e0c48f]"
+            aria-label={`${viewProjectLabel} — ${project.title}`}
+          >
+            {viewProjectLabel}
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* Video modal */}
+        {showVideo && project.videoUrl && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
+            aria-label={project.title}
+            onClick={() => setShowVideo(false)}
+          >
+            <div
+              className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b0d12]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3">
+                <span className="font-sans text-[17px] font-medium text-[#edeae4]">{project.title}</span>
+                <button
+                  type="button"
+                  onClick={() => setShowVideo(false)}
+                  aria-label="Fermer la vidéo"
+                  className="rounded-full p-1.5 text-[#c3c0b8] transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="aspect-video bg-black">
+                <video src={project.videoUrl} controls autoPlay playsInline className="h-full w-full" />
+              </div>
             </div>
           </div>
-        </motion.div>
+        )}
       </motion.article>
     );
   }

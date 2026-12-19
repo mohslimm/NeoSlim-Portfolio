@@ -139,7 +139,7 @@ export const ProjectCubeShowcase = memo(function ProjectCubeShowcase() {
   return (
     <section
       id="showcase3d"
-      className="relative py-28 md:py-36 bg-[#060610] text-[#f0ede8] overflow-hidden border-t border-b border-white/[0.06]"
+      className="relative py-28 md:py-36 bg-[#08090c] text-[#f0ede8] overflow-hidden border-t border-b border-white/[0.06]"
     >
       {/* Background Ambience */}
       <div className="absolute inset-0 pointer-events-none">
@@ -174,7 +174,7 @@ export const ProjectCubeShowcase = memo(function ProjectCubeShowcase() {
               onClick={() => snapToFace(idx)}
               className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full font-mono text-xs tracking-wider transition-all duration-300 border ${
                 activeFaceIdx === idx
-                  ? 'bg-[#c5a059] text-[#060610] font-semibold border-[#c5a059] shadow-[0_0_20px_rgba(197,160,89,0.4)] scale-105'
+                  ? 'bg-[#c5a059] text-[#08090c] font-semibold border-[#c5a059] shadow-[0_0_20px_rgba(197,160,89,0.4)] scale-105'
                   : 'bg-white/[0.03] text-[#f0ede8]/70 border-white/[0.08] hover:border-[#c5a059]/40 hover:text-[#f0ede8]'
               }`}
             >
@@ -253,7 +253,7 @@ export const ProjectCubeShowcase = memo(function ProjectCubeShowcase() {
                       style={{
                         transform: faceStyleMap[faceConfig.key],
                         backfaceVisibility: 'hidden',
-                        background: '#0a0a14',
+                        background: '#0b0d12',
                       }}
                     >
                       {/* Face Image */}
@@ -265,7 +265,7 @@ export const ProjectCubeShowcase = memo(function ProjectCubeShowcase() {
                       />
 
                       {/* Scrim Vignette */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#060610] via-[#060610]/40 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#08090c] via-[#08090c]/40 to-transparent" />
 
                       {/* Face HUD Overlays */}
                       <div className="absolute inset-0 p-4 sm:p-5 flex flex-col justify-between pointer-events-none">
@@ -388,7 +388,7 @@ export const ProjectCubeShowcase = memo(function ProjectCubeShowcase() {
                   <Link
                     to={`/projects/${activeProject.id}`}
                     onMouseEnter={preloadProjectsPage}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm text-[#060610] bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#D4B57A] shadow-[0_0_25px_rgba(197,160,89,0.3)] hover:brightness-110 transition-all font-sans"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-sm text-[#08090c] bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#D4B57A] shadow-[0_0_25px_rgba(197,160,89,0.3)] hover:brightness-110 transition-all font-sans"
                   >
                     <span>{language === 'fr' ? 'Explorer le Projet' : 'Explore Project'}</span>
                     <ArrowUpRight className="w-4 h-4" />

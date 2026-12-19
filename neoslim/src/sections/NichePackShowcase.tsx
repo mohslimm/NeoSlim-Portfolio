@@ -79,7 +79,7 @@ export function NichePackShowcase() {
   ];
 
   return (
-    <section id="niches" className="relative py-28 bg-[#060610] overflow-hidden border-t border-white/5">
+    <section id="niches" className="relative py-28 bg-[#08090c] overflow-hidden border-t border-white/5">
       {/* Background glow ambiance */}
       <div className="absolute inset-0 pointer-events-none">
         <div
@@ -189,7 +189,7 @@ export function NichePackShowcase() {
                 <span>{sector.label}</span>
                 <span
                   className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
-                    isActive ? 'bg-[#c5a059] text-[#060610] font-bold' : 'bg-white/10 text-[#f0ede8]/60'
+                    isActive ? 'bg-[#c5a059] text-[#08090c] font-bold' : 'bg-white/10 text-[#f0ede8]/60'
                   }`}
                 >
                   {sector.count}
@@ -216,7 +216,7 @@ export function NichePackShowcase() {
                 }}
                 className="group relative"
               >
-                <div className="glass-card rounded-2xl overflow-hidden h-full flex flex-col border border-white/10 hover:border-[#c5a059]/40 hover:shadow-2xl hover:shadow-[#c5a059]/10 transition-all duration-500 bg-[#0a0a14]/60 backdrop-blur-md">
+                <div className="glass-card rounded-2xl overflow-hidden h-full flex flex-col border border-white/10 hover:border-[#c5a059]/40 hover:shadow-2xl hover:shadow-[#c5a059]/10 transition-all duration-500 bg-[#0b0d12]/60 backdrop-blur-md">
                   {/* Image Presentation */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#14142a]">
                     <img
@@ -225,7 +225,7 @@ export function NichePackShowcase() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#060610] via-transparent to-black/30 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#08090c] via-transparent to-black/30 pointer-events-none" />
 
                     {/* Location Badge */}
                     {project.location && (
@@ -248,7 +248,7 @@ export function NichePackShowcase() {
                     {/* Sector Tag overlay */}
                     {project.nicheSector && (
                       <div className="absolute bottom-3 left-3.5 z-10">
-                        <span className="px-2.5 py-0.5 rounded-md bg-[#060610]/80 border border-white/10 text-[10px] font-mono text-[#c5a059] uppercase tracking-wider">
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#08090c]/80 border border-white/10 text-[10px] font-mono text-[#c5a059] uppercase tracking-wider">
                           {project.nicheSector}
                         </span>
                       </div>
@@ -299,7 +299,7 @@ export function NichePackShowcase() {
                       <Link
                         to={`/projects/${project.id}`}
                         onMouseEnter={preloadProjectsPage}
-                        className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-medium text-[#f0ede8] bg-white/[0.03] hover:bg-[#c5a059] hover:text-[#060610] border border-white/10 hover:border-[#c5a059] transition-all duration-300 group/btn"
+                        className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl text-xs font-medium text-[#f0ede8] bg-white/[0.03] hover:bg-[#c5a059] hover:text-[#08090c] border border-white/10 hover:border-[#c5a059] transition-all duration-300 group/btn"
                       >
                         <span>{t('nichePack.ctaDetails') as string}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
@@ -323,9 +323,9 @@ export function NichePackShowcase() {
           <Link
             to="/projects"
             onMouseEnter={preloadProjectsPage}
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm font-semibold bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#D4B57A] text-[#1A1200] shadow-xl shadow-[#c5a059]/20 hover:scale-105 active:scale-95 transition-all duration-300"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm font-semibold bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#D4B57A] text-[#1a1408] shadow-xl shadow-[#c5a059]/20 hover:scale-105 active:scale-95 transition-all duration-300"
           >
-            <span>{language === 'fr' ? 'Explorer les 26 Réalisations Complètes' : 'Explore All 26 Complete Projects'}</span>
+            <span>{language === 'fr' ? 'Explorer toutes les réalisations' : 'Explore all projects'}</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </motion.div>

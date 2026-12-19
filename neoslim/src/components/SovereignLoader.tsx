@@ -49,7 +49,7 @@ export function SovereignLoader({ onComplete }: SovereignLoaderProps) {
           id="loader"
           role="status"
           aria-label="Chargement de l'architecture"
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-between p-8 md:p-14 bg-[#060610] text-[#f0ede8] select-none"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-between p-8 md:p-14 bg-[#08090c] text-[#f0ede8] select-none"
           exit={{
             opacity: 0,
             transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] }
@@ -71,7 +71,7 @@ export function SovereignLoader({ onComplete }: SovereignLoaderProps) {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
-              className="w-16 h-16 mb-6 rounded-2xl border border-[#c5a059]/30 bg-[#0a0a14] flex items-center justify-center shadow-[0_0_40px_rgba(197,160,89,0.15)]"
+              className="w-16 h-16 mb-6 rounded-2xl border border-[#c5a059]/30 bg-[#0b0d12] flex items-center justify-center shadow-[0_0_40px_rgba(197,160,89,0.15)]"
             >
               <span className="font-serif italic text-2xl font-bold text-[#c5a059]">MS</span>
             </motion.div>

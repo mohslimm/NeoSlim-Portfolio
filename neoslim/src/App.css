@@ -1,4 +1,4 @@
-/* NeoSlim Agency - Antigravity Styles */
+﻿/* NeoSlim Agency - Antigravity Styles */
 
 /* Smooth scroll behavior */
 html {
@@ -8,12 +8,12 @@ html {
 /* Selection styling */
 ::selection {
   background: rgba(197, 134, 78, 0.3);
-  color: #F2F2F2;
+  color: #f0ede8;
 }
 
 /* Focus styling */
 *:focus-visible {
-  outline: 2px solid #C5864E;
+  outline: 2px solid #c5a059;
   outline-offset: 2px;
 }
 

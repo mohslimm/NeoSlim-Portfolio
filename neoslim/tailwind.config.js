@@ -5,9 +5,17 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Manrope', 'sans-serif'],
-        serif: ['Playfair Display', 'serif'],
-        body: ['DM Sans', 'sans-serif'],
+        sans: ['Montserrat', 'system-ui', 'sans-serif'],
+        body: ['Montserrat', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        display: ['Montserrat', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      maxWidth: {
+        page: '76rem',
+      },
+      transitionTimingFunction: {
+        antigravity: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       colors: {
         border: "hsl(var(--border))",

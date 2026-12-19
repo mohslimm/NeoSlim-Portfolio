@@ -1,14 +1,12 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
-import { Check, Sparkles, Cpu, Zap, ShieldCheck, ArrowUpRight, Bot, Clock } from 'lucide-react';
+import { Check, Sparkles, Bot, Clock } from 'lucide-react';
 import { playClick } from '../lib/soundFx';
 
 const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function MonetizedOffers() {
   const { language } = useI18n();
-  const [selectedOffer, setSelectedOffer] = useState<'all' | 'flagship' | 'n8n' | 'retainer'>('all');
 
   const isFr = language === 'fr';
 

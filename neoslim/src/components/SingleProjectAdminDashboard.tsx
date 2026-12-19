@@ -119,7 +119,7 @@ export const SingleProjectAdminDashboard = memo(({
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="fixed top-8 right-8 z-50 flex items-center gap-3 px-6 py-4 rounded-xl bg-[#0f0f20] border border-[#c5a059] shadow-[0_0_35px_rgba(197,160,89,0.25)] text-[#f0ede8] backdrop-blur-xl"
+            className="fixed top-8 right-8 z-50 flex items-center gap-3 px-6 py-4 rounded-xl bg-[#101218] border border-[#c5a059] shadow-[0_0_35px_rgba(197,160,89,0.25)] text-[#f0ede8] backdrop-blur-xl"
           >
             <Sparkles className="w-5 h-5 text-[#c5a059] animate-pulse" />
             <span className="text-sm font-medium">{toastMessage}</span>
@@ -128,7 +128,7 @@ export const SingleProjectAdminDashboard = memo(({
       </AnimatePresence>
 
       {/* Top Project Selector & Brand Bar */}
-      <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-[#0d0d1e] via-[#090916] to-[#060610] border border-white/10 shadow-2xl relative overflow-hidden">
+      <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-[#0d0d1e] via-[#090916] to-[#08090c] border border-white/10 shadow-2xl relative overflow-hidden">
         {/* Ambient Gold Halo */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#c5a059]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
@@ -318,7 +318,7 @@ export const SingleProjectAdminDashboard = memo(({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08 }}
-                className="p-6 rounded-2xl bg-[#0f0f20]/90 border border-white/10 hover:border-[#c5a059]/40 transition-all shadow-lg flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-[#101218]/90 border border-white/10 hover:border-[#c5a059]/40 transition-all shadow-lg flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-[11px] font-mono tracking-wider uppercase text-white/50">
@@ -343,7 +343,7 @@ export const SingleProjectAdminDashboard = memo(({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             
             {/* Left: Recent Inquiries & Leads Table (2 Cols) */}
-            <div className="lg:col-span-2 rounded-2xl bg-[#0f0f20]/90 border border-white/10 shadow-xl overflow-hidden flex flex-col">
+            <div className="lg:col-span-2 rounded-2xl bg-[#101218]/90 border border-white/10 shadow-xl overflow-hidden flex flex-col">
               <div className="p-6 border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg bg-[#c5a059]/10 border border-[#c5a059]/30 flex items-center justify-center text-[#c5a059]">
@@ -370,7 +370,7 @@ export const SingleProjectAdminDashboard = memo(({
                     className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#c5a059]/20 to-[#060610] border border-[#c5a059]/30 flex items-center justify-center text-sm font-bold text-[#c5a059] font-serif shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#c5a059]/20 to-[#08090c] border border-[#c5a059]/30 flex items-center justify-center text-sm font-bold text-[#c5a059] font-serif shrink-0">
                         {lead.name.charAt(0)}
                       </div>
                       <div>
@@ -391,7 +391,7 @@ export const SingleProjectAdminDashboard = memo(({
                       <select
                         value={lead.status}
                         onChange={(e) => handleLeadStatusChange(idx, e.target.value as ProjectLead['status'])}
-                        className="text-xs font-mono px-3 py-1.5 rounded-lg bg-[#060610] border border-white/10 text-white focus:outline-none focus:border-[#c5a059] cursor-pointer"
+                        className="text-xs font-mono px-3 py-1.5 rounded-lg bg-[#08090c] border border-white/10 text-white focus:outline-none focus:border-[#c5a059] cursor-pointer"
                       >
                         <option value="new">NOUVEAU</option>
                         <option value="contacted">CONTACTÉ</option>
@@ -444,7 +444,7 @@ export const SingleProjectAdminDashboard = memo(({
             <div className="space-y-6">
               
               {/* Quick Actions Card */}
-              <div className="p-6 rounded-2xl bg-[#0f0f20]/90 border border-white/10 shadow-xl">
+              <div className="p-6 rounded-2xl bg-[#101218]/90 border border-white/10 shadow-xl">
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-8 h-8 rounded-lg bg-[#c5a059]/10 border border-[#c5a059]/30 flex items-center justify-center text-[#c5a059]">
                     <Zap className="w-4 h-4" />
@@ -474,7 +474,7 @@ export const SingleProjectAdminDashboard = memo(({
               </div>
 
               {/* Project Technical Telemetry Card */}
-              <div className="p-6 rounded-2xl bg-[#0f0f20]/90 border border-white/10 shadow-xl">
+              <div className="p-6 rounded-2xl bg-[#101218]/90 border border-white/10 shadow-xl">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                     <ShieldCheck className="w-4 h-4" />
@@ -523,7 +523,7 @@ export const SingleProjectAdminDashboard = memo(({
 
       {/* SUB-TAB 3: COMPLETE LEADS & CRM INBOX */}
       {subTab === 'leads' && (
-        <div className="rounded-2xl bg-[#0f0f20]/90 border border-white/10 shadow-xl overflow-hidden flex flex-col animate-fadeIn">
+        <div className="rounded-2xl bg-[#101218]/90 border border-white/10 shadow-xl overflow-hidden flex flex-col animate-fadeIn">
           <div className="p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 className="text-lg font-semibold text-white">Registre Intégral des Inquiries & Leads</h3>
@@ -545,7 +545,7 @@ export const SingleProjectAdminDashboard = memo(({
                 className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#c5a059]/20 to-[#060610] border border-[#c5a059]/30 flex items-center justify-center text-sm font-bold text-[#c5a059] font-serif shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#c5a059]/20 to-[#08090c] border border-[#c5a059]/30 flex items-center justify-center text-sm font-bold text-[#c5a059] font-serif shrink-0">
                     {lead.name.charAt(0)}
                   </div>
                   <div>
@@ -567,7 +567,7 @@ export const SingleProjectAdminDashboard = memo(({
                   <select
                     value={lead.status}
                     onChange={(e) => handleLeadStatusChange(idx, e.target.value as ProjectLead['status'])}
-                    className="text-xs font-mono px-3 py-1.5 rounded-lg bg-[#060610] border border-white/10 text-white focus:outline-none focus:border-[#c5a059] cursor-pointer"
+                    className="text-xs font-mono px-3 py-1.5 rounded-lg bg-[#08090c] border border-white/10 text-white focus:outline-none focus:border-[#c5a059] cursor-pointer"
                   >
                     <option value="new">NOUVEAU</option>
                     <option value="contacted">CONTACTÉ</option>

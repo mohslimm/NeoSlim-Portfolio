@@ -1,4 +1,4 @@
-import { useEffect, useRef, memo } from 'react';
+﻿import { useEffect, useRef, memo } from 'react';
 
 interface Rgb {
   r: number;
@@ -99,7 +99,7 @@ export const FluidAmbience = memo(function FluidAmbience({
 
     // Quiet Luxury Palette: Void deep -> Gold 500 -> Gold glow 400
     const palette: [Rgb, Rgb, Rgb] = [
-      hexToRgb('#060610'),
+      hexToRgb('#08090c'),
       hexToRgb('#c5a059'),
       hexToRgb('#e8c77a'),
     ];

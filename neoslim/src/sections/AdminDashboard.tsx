@@ -397,7 +397,7 @@ export const AdminDashboard = memo(() => {
                   className="bg-[#0a0a16] border border-white/[0.08] hover:border-[#c5a059]/50 rounded-2xl overflow-hidden shadow-lg transition-all flex flex-col group"
                 >
                   {/* Image Cover */}
-                  <div className="relative aspect-[16/10] bg-[#060610] overflow-hidden">
+                  <div className="relative aspect-[16/10] bg-[#08090c] overflow-hidden">
                     <img
                       src={project.image}
                       alt={project.title}

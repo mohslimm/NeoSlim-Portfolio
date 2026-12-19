@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none" role="img" aria-label="Stepping Stones Logo">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C77A"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#8C6D32"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0EDE8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="baseTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8D0EB"/>
+      <stop offset="100%" stop-color="#7B9EC4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Connecting flow lines -->
+  <path d="M52 138 C46 105, 68 88, 92 84" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M118 158 C142 142, 140 112, 152 96" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M96 86 C100 58, 114 48, 134 44" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M168 96 C192 92, 198 78, 200 66" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Step 1 (Bottom-left solid stone) -->
+  <path d="M22 142 L68 122 L114 140 L68 162 Z" fill="url(#baseTop)"/>
+  <path d="M22 142 L68 162 L68 176 L22 154 Z" fill="#8D877C"/>
+  <path d="M68 162 L114 140 L114 154 L68 176 Z" fill="#5A4B32"/>
+  <path d="M22 142 L68 122 L114 140 L68 162 Z" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Step 2 (Middle frosted glass) -->
+  <path d="M76 92 L122 72 L168 90 L122 112 Z" fill="url(#glassGrad)" stroke="url(#goldGrad)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M76 92 L122 112 L122 126 L76 106 Z" fill="#181828" fill-opacity="0.75" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M122 112 L168 90 L168 104 L122 126 Z" fill="#0F0F1C" fill-opacity="0.85" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Step 3 (Top-right ascending prism) -->
+  <path d="M128 42 L182 20 L220 34 L168 58 Z" fill="#F0EDE8" fill-opacity="0.92" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M128 42 L168 58 L168 74 L128 56 Z" fill="#141424" stroke="url(#goldGrad)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M168 58 L220 34 L220 56 L168 74 Z" fill="#0B0B16" stroke="url(#goldGrad)" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -1,239 +1,172 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
-import { ArrowDown, Sparkles, Globe, ChevronRight, FileText } from 'lucide-react';
-import { FluidAmbience } from '../components/FluidAmbience';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { ScrambleText } from '../components/ScrambleText';
+import { allProjects } from '../data/projectsData';
 
 const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.09, delayChildren: 0.1 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.85, ease: easeAntigravity },
+  },
+};
+
 export function Hero() {
-  const { t, toggleLanguage, language } = useI18n();
+  const { t, language } = useI18n();
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.2,
-      },
+  const stats = [
+    {
+      value: String(allProjects.length),
+      label: language === 'fr' ? 'projets livrés' : 'projects shipped',
     },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 1.0,
-        ease: easeAntigravity,
-      },
+    {
+      value: String(allProjects.filter((p) => p.isNichePack).length),
+      label: language === 'fr' ? 'secteurs couverts' : 'industry sectors',
     },
-  };
-
-  const floatingVariants = {
-    animate: {
-      y: [-6, 6, -6],
-      transition: {
-        duration: 5,
-        repeat: Infinity,
-        ease: 'easeInOut' as const,
-      },
-    },
-  };
+    { value: 'FR · EN · AR', label: language === 'fr' ? 'langues de travail' : 'working languages' },
+  ];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#060610] text-[#f0ede8] pt-20 pb-16">
-      {/* Dynamic Fluid Ambience Shader (Quiet Luxury) */}
-      <FluidAmbience opacity={0.35} speed={0.8} />
-
-      {/* Volumetric Radial Glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full blur-[120px]"
+    <section
+      id="hero"
+      className="relative flex min-h-[100svh] justify-center overflow-hidden bg-[#08090c] pt-24 pb-12 text-[#edeae4]"
+    >
+      {/* Ambient background: one soft light source, one hairline grid — nothing muddy */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div
+          className="absolute inset-0"
           style={{
-            background: 'radial-gradient(circle, rgba(197, 160, 89, 0.12) 0%, transparent 70%)',
-          }}
-          animate={{
-            x: [0, 40, 0],
-            y: [0, -25, 0],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: 'easeInOut',
+            background:
+              'radial-gradient(ellipse 75% 55% at 50% -10%, rgba(197,160,89,0.10) 0%, rgba(197,160,89,0.03) 38%, transparent 70%)',
           }}
         />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full blur-[100px]"
+        <div
+          className="absolute inset-0 opacity-[0.025]"
           style={{
-            background: 'radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 70%)',
-          }}
-          animate={{
-            x: [0, -30, 0],
-            y: [0, 30, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: 'easeInOut',
+            backgroundImage:
+              'linear-gradient(rgba(237,234,228,0.9) 1px, transparent 1px), linear-gradient(90deg, rgba(237,234,228,0.9) 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
+            backgroundPosition: 'center center',
+            maskImage: 'radial-gradient(ellipse at center, black 25%, transparent 75%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at center, black 25%, transparent 75%)',
           }}
         />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#08090c]" />
       </div>
 
-      {/* Precision Grid Hairlines */}
-      <div 
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(197, 160, 89, 0.6) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(197, 160, 89, 0.6) 1px, transparent 1px)
-          `,
-          backgroundSize: '80px 80px',
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Language Toggle */}
-      <motion.button
-        onClick={toggleLanguage}
-        className="absolute top-8 right-8 z-20 flex items-center gap-2 px-4 py-2 rounded-full bg-[#0f0f20]/80 border border-[#c5a059]/30 text-xs font-mono text-[#f0ede8]/80 hover:text-[#c5a059] transition-all hover:border-[#c5a059] shadow-lg backdrop-blur-md"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.8, ease: easeAntigravity }}
-        aria-label="Changer de langue"
-      >
-        <Globe className="w-3.5 h-3.5 text-[#c5a059]" />
-        <span>{language.toUpperCase()}</span>
-      </motion.button>
-
-      {/* Main Content */}
       <motion.div
-        className="relative z-10 text-center px-6 max-w-5xl mx-auto"
+        className="page-shell relative z-10 my-auto flex flex-col items-center text-center"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        {/* Availability Badge */}
+        {/* Availability */}
         <motion.div variants={itemVariants} className="mb-6">
-          <motion.div
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0a0a14] border border-[#c5a059]/40 shadow-[0_0_20px_rgba(197,160,89,0.12)]"
-            variants={floatingVariants}
-            animate="animate"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22c55e] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22c55e]"></span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#c5a059]/25 bg-[#c5a059]/[0.06] px-3.5 py-1.5">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-70" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
             </span>
-            <span className="font-mono text-xs tracking-wider text-[#e8c77a]">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#d8bd8b]">
               {t('hero.badge') as string}
             </span>
-          </motion.div>
+          </span>
         </motion.div>
 
-        {/* Agency Hook */}
-        <motion.p
-          variants={itemVariants}
-          className="text-[#c5a059] font-mono text-xs md:text-sm tracking-[0.28em] uppercase mb-4"
-        >
+        <motion.p variants={itemVariants} className="eyebrow mb-4">
           {t('hero.greeting') as string}
         </motion.p>
 
-        {/* Main Title — Editorial Awwwards Standard */}
+        {/* Name — fluid size, never clips an edge */}
         <motion.h1
           variants={itemVariants}
-          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-normal text-[#f0ede8] mb-6 tracking-tight drop-shadow-2xl leading-[1.05]"
+          className="mb-5 font-sans font-semibold leading-[1.02] tracking-[-0.045em] text-[#edeae4] text-balance"
+          style={{ fontSize: 'clamp(2.4rem, 6.4vw, 5.25rem)' }}
         >
           Mohamed{' '}
-          <span className="italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#f0ede8] via-[#e8c77a] to-[#c5a059]">
+          <span className="font-serif font-normal italic text-transparent bg-clip-text bg-gradient-to-r from-[#edeae4] via-[#e0c48f] to-[#c5a059]">
             Slimani
           </span>
         </motion.h1>
 
-        {/* Role Scramble */}
-        <motion.div
-          variants={itemVariants}
-          className="text-base sm:text-xl md:text-2xl text-[#e8c77a] mb-5 font-light font-mono tracking-wide"
-        >
-          <ScrambleText text={t('hero.role') as string} duration={0.8} />
-        </motion.div>
-
-        {/* Subtitle */}
+        {/* Role — proportional type, not tracked-out monospace */}
         <motion.p
           variants={itemVariants}
-          className="text-[#f0ede8]/70 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-light"
+          className="mb-5 max-w-3xl text-[15px] font-normal leading-snug text-[#c3c0b8] sm:text-lg md:text-xl"
+        >
+          <ScrambleText text={t('hero.role') as string} duration={0.8} />
+        </motion.p>
+
+        <motion.p
+          variants={itemVariants}
+          className="mb-9 max-w-xl text-[15px] font-light leading-relaxed text-[#a8a59d] md:text-base"
         >
           {t('hero.subtitle') as string}
         </motion.p>
 
-        {/* CTA Buttons */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap items-center justify-center gap-4 mb-12"
-        >
-          <motion.a
-            href="#portfolio"
-            className="group relative px-8 py-4 rounded-full font-semibold flex items-center gap-3 overflow-hidden bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#D4B57A] text-[#1A1200] shadow-[0_0_35px_rgba(197,160,89,0.35)]"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            <Sparkles className="w-4 h-4 text-[#1A1200]" />
-            <span className="text-sm font-mono tracking-wider font-bold">
-              {language === 'fr' ? 'Explorer les Réalisations' : 'Explore Projects'}
-            </span>
-            <ChevronRight className="w-4 h-4 text-[#1A1200] group-hover:translate-x-1 transition-transform" />
-          </motion.a>
-
-          <motion.a
-            href="#dossiers"
-            className="px-7 py-4 rounded-full bg-[#0f0f20]/90 border border-[#c5a059]/40 hover:border-[#c5a059] text-[#e8c77a] text-sm font-mono tracking-wider flex items-center gap-2.5 transition-all hover:bg-[#c5a059]/10 shadow-lg"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            <FileText className="w-4 h-4 text-[#c5a059]" />
-            <span>{language === 'fr' ? '30 Dossiers Word' : '30 Word Dossiers'}</span>
-          </motion.a>
+        {/* Two clear actions only */}
+        <motion.div variants={itemVariants} className="mb-11 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <a href="#portfolio" className="btn-gold-cta inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm">
+            {language === 'fr' ? 'Voir mes réalisations' : 'View my work'}
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href="#contact" className="btn-ghost h-12 px-7 text-sm">
+            {language === 'fr' ? 'Me contacter' : 'Get in touch'}
+          </a>
         </motion.div>
 
-        {/* Minimalist Centered Metrics Strip */}
-        <motion.div
+        {/* Facts, not decoration */}
+        <motion.dl
           variants={itemVariants}
-          className="inline-flex flex-wrap items-center justify-center gap-6 sm:gap-12 py-3 px-8 rounded-full bg-[#0a0a14]/80 border border-white/[0.08] backdrop-blur-md"
+          className="grid w-full max-w-2xl grid-cols-1 divide-y divide-white/[0.08] rounded-2xl border border-white/[0.07] bg-white/[0.015] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
         >
-          {[
-            { value: '30', label: language === 'fr' ? 'Systèmes Déployés' : 'Deployed Systems' },
-            { value: '0.74ms', label: 'MT5 IPC Bridge' },
-            { value: '58', label: 'Wilayas COD Radar' },
-          ].map((stat, index) => (
-            <div key={index} className="flex items-center gap-3 font-mono">
-              <span className="text-lg sm:text-xl font-bold text-[#c5a059] tabular-nums tracking-tight">{stat.value}</span>
-              <span className="text-[11px] text-[#f0ede8]/60 uppercase tracking-wider">{stat.label}</span>
-              {index < 2 && <span className="hidden sm:inline text-white/10 ml-3">|</span>}
+          {stats.map((stat) => (
+            <div key={stat.label} className="px-5 py-4">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="flex flex-col items-center">
+                <span className="font-sans text-[26px] font-medium text-[#e0c48f]">{stat.value}</span>
+                <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8f8d86]">
+                  {stat.label}
+                </span>
+              </dd>
             </div>
           ))}
-        </motion.div>
+        </motion.dl>
       </motion.div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.8, duration: 0.8 }}
+      {/* Scroll cue */}
+      <motion.a
+        href="#portfolio"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 [@media(min-height:820px)]:flex"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.1, duration: 0.8 }}
+        aria-label={t('hero.scroll') as string}
       >
-        <span className="text-[11px] font-mono tracking-widest uppercase text-[#f0ede8]/40">
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8f8d86]">
           {t('hero.scroll') as string}
         </span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        <motion.span
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <ArrowDown className="w-3.5 h-3.5 text-[#c5a059]" />
-        </motion.div>
-      </motion.div>
+          <ArrowDown className="h-3.5 w-3.5 text-[#c5a059]" aria-hidden="true" />
+        </motion.span>
+      </motion.a>
     </section>
   );
 }
+
+Hero.displayName = 'Hero';

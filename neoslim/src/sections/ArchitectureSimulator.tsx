@@ -99,7 +99,7 @@ export const ArchitectureSimulator = memo(function ArchitectureSimulator() {
   }, [currentType, selectedAddons, urgency, language]);
 
   return (
-    <section id="simulator" className="relative py-28 bg-[#060610] overflow-hidden border-t border-white/[0.06]">
+    <section id="simulator" className="relative py-28 bg-[#08090c] overflow-hidden border-t border-white/[0.06]">
       {/* Background Ambience */}
       <div className="absolute inset-0 pointer-events-none">
         <div
@@ -137,7 +137,7 @@ export const ArchitectureSimulator = memo(function ArchitectureSimulator() {
           {/* Controls Column (7 Cols) */}
           <div className="lg:col-span-7 space-y-8">
             {/* Step 1: System Type */}
-            <div className="luxury-card p-6 sm:p-7 bg-[#0a0a14]/75 border border-white/[0.08]">
+            <div className="luxury-card p-6 sm:p-7 bg-[#0b0d12]/75 border border-white/[0.08]">
               <span className="font-mono text-xs text-[#c5a059] uppercase tracking-wider block mb-4">
                 01 // {language === 'fr' ? 'Nature de l\'Architecture' : 'Core Architecture Type'}
               </span>
@@ -177,7 +177,7 @@ export const ArchitectureSimulator = memo(function ArchitectureSimulator() {
             </div>
 
             {/* Step 2: Specific Engineering Addons */}
-            <div className="luxury-card p-6 sm:p-7 bg-[#0a0a14]/75 border border-white/[0.08]">
+            <div className="luxury-card p-6 sm:p-7 bg-[#0b0d12]/75 border border-white/[0.08]">
               <span className="font-mono text-xs text-[#c5a059] uppercase tracking-wider block mb-4">
                 02 // {language === 'fr' ? 'Exigences & Composants d\'Élite' : 'High-Ticket Engineering Modules'}
               </span>
@@ -200,7 +200,7 @@ export const ArchitectureSimulator = memo(function ArchitectureSimulator() {
                         <div
                           className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
                             isSelected
-                              ? 'bg-[#c5a059] border-[#c5a059] text-[#060610]'
+                              ? 'bg-[#c5a059] border-[#c5a059] text-[#08090c]'
                               : 'border-white/20 bg-transparent'
                           }`}
                         >
@@ -220,7 +220,7 @@ export const ArchitectureSimulator = memo(function ArchitectureSimulator() {
             </div>
 
             {/* Step 3: Timeline & Cadence */}
-            <div className="luxury-card p-6 bg-[#0a0a14]/75 border border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="luxury-card p-6 bg-[#0b0d12]/75 border border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <span className="font-mono text-xs text-[#c5a059] uppercase tracking-wider block mb-1">
                   03 // {language === 'fr' ? 'Cadence de Déploiement' : 'Delivery Cadence'}
@@ -241,7 +241,7 @@ export const ArchitectureSimulator = memo(function ArchitectureSimulator() {
                   }}
                   className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all ${
                     urgency === 'standard'
-                      ? 'bg-[#c5a059] text-[#060610] font-bold shadow'
+                      ? 'bg-[#c5a059] text-[#08090c] font-bold shadow'
                       : 'text-[#f0ede8]/70 hover:text-[#f0ede8]'
                   }`}
                 >
@@ -255,7 +255,7 @@ export const ArchitectureSimulator = memo(function ArchitectureSimulator() {
                   }}
                   className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all ${
                     urgency === 'sprint'
-                      ? 'bg-[#c5a059] text-[#060610] font-bold shadow'
+                      ? 'bg-[#c5a059] text-[#08090c] font-bold shadow'
                       : 'text-[#f0ede8]/70 hover:text-[#f0ede8]'
                   }`}
                 >
@@ -329,7 +329,7 @@ export const ArchitectureSimulator = memo(function ArchitectureSimulator() {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <Sparkles className="w-4 h-4 text-[#1A1200]" />
+                <Sparkles className="w-4 h-4 text-[#1a1408]" />
                 <span>
                   {language === 'fr' ? 'Transmettre le Dossier d\'Architecture' : 'Submit Architecture Scope'}
                 </span>

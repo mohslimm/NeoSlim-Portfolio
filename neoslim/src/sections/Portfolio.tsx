@@ -2,23 +2,23 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
-import { playClick } from '../lib/soundFx';
 import { ArrowUpRight } from 'lucide-react';
 import { preloadProjectsPage } from '../lib/preload';
 import { AwwwardsProjectCard } from '../components/AwwwardsProjectCard';
 import { useProjectStore } from '../stores/useProjectStore';
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 type FilterMode = 'elite' | 'all' | 'development' | 'productivity' | 'niches';
 
-const filters: { key: FilterMode; labelFr: string; labelEn: string }[] = [
-  { key: 'elite', labelFr: 'Sélection d\'Élite', labelEn: 'Elite Selection' },
-  { key: 'all', labelFr: 'Tous les 30 Systèmes', labelEn: 'All 30 Systems' },
-  { key: 'development', labelFr: 'SaaS & IA', labelEn: 'SaaS & AI' },
-  { key: 'productivity', labelFr: 'ERP & Métier', labelEn: 'ERP & Ops' },
-  { key: 'niches', labelFr: 'Packs Niches', labelEn: 'Niche Packs' },
+const ELITE_IDS = [
+  'el-mouhami-pro',
+  'aegis-alpha-mt5',
+  'anis-phone',
+  'stonelink',
+  'kachef',
+  'gestia',
 ];
 
 export function Portfolio() {
@@ -26,118 +26,93 @@ export function Portfolio() {
   const [activeFilter, setActiveFilter] = useState<FilterMode>('elite');
   const projects = useProjectStore((s) => s.projects);
 
+  const filters: { key: FilterMode; labelFr: string; labelEn: string }[] = [
+    { key: 'elite', labelFr: 'Sélection', labelEn: 'Featured' },
+    { key: 'all', labelFr: 'Tout le catalogue', labelEn: 'Full catalogue' },
+    { key: 'development', labelFr: 'SaaS & IA', labelEn: 'SaaS & AI' },
+    { key: 'productivity', labelFr: 'ERP & métier', labelEn: 'ERP & Ops' },
+    { key: 'niches', labelFr: 'Verticales', labelEn: 'Verticals' },
+  ];
+
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'elite') {
-      // Top 6 flagship systems
-      const flagshipIds = [
-        'el-mouhami-pro',
-        'aegis-alpha-terminal',
-        'gestia-concierge',
-        'kachef-os',
-        'stonelink-sandbox',
-        'anis-phone-atlas',
-      ];
-      const selected = projects.filter((p) => flagshipIds.includes(p.id));
+      const selected = ELITE_IDS.map((id) => projects.find((p) => p.id === id)).filter(
+        (p): p is (typeof projects)[number] => Boolean(p)
+      );
       return selected.length > 0 ? selected : projects.slice(0, 6);
     }
     if (activeFilter === 'all') return projects;
     return projects.filter((p) => p.category === activeFilter);
   }, [projects, activeFilter]);
 
-  const getFilterCount = (key: FilterMode) => {
-    if (key === 'elite') return 6;
+  const countFor = (key: FilterMode) => {
+    if (key === 'elite') return ELITE_IDS.length;
     if (key === 'all') return projects.length;
     return projects.filter((p) => p.category === key).length;
   };
 
-  const getFilterLabel = (filter: typeof filters[number]) => {
-    const base = language === 'fr' ? filter.labelFr : filter.labelEn;
-    return `${base} (${getFilterCount(filter.key)})`;
-  };
-
   return (
-    <section id="portfolio" className="relative py-32 bg-[#060610] overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <motion.div
-          className="absolute top-1/3 right-0 w-[500px] h-[500px] rounded-full"
-          style={{
-            background: 'radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 60%)',
-          }}
-          animate={{
-            scale: [1, 1.2, 1],
-            x: [0, 50, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        {/* Section Header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 40 }}
+    <section id="portfolio" className="relative overflow-hidden bg-[#08090c] section-pad scroll-mt-24">
+      <div className="page-shell relative">
+        {/* Header */}
+        <motion.header
+          className="mx-auto mb-12 max-w-2xl text-center"
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 1, ease: easeAntigravity }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.8, ease: easeAntigravity }}
         >
-          <motion.span
-            className="inline-block badge-luxury mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-          >
-            {t('portfolio.subtitle') as string}
-          </motion.span>
-          <h2 className="font-serif text-5xl md:text-7xl font-bold text-[#f0ede8] mb-6">
-            {t('portfolio.title') as string}{' '}
-            <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-[#f0ede8] via-[#e8c77a] to-[#c5a059]">
-              Sélection
+          <span className="badge-luxury mb-5">{t('portfolio.subtitle') as string}</span>
+          <h2 className="section-title text-balance">
+            {language === 'fr' ? 'Une sélection de ' : 'A selection of '}
+            <span className="font-serif font-normal italic text-[#c5a059]">
+              {language === 'fr' ? 'systèmes en production' : 'systems in production'}
             </span>
           </h2>
-          <p className="text-[#f0ede8]/70 text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="section-lead mx-auto mt-5">
             {t('portfolio.description') as string}
           </p>
-        </motion.div>
+        </motion.header>
 
-        {/* Filter Buttons */}
+        {/* Filters */}
         <motion.div
-          className="flex flex-wrap justify-center gap-2.5 mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          className="mb-10 flex flex-wrap items-center justify-center gap-2"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.25, duration: 0.8 }}
+          transition={{ delay: 0.15, duration: 0.6 }}
+          role="group"
+          aria-label="Filtrer les projets"
         >
-          {filters.map((filter) => (
-            <motion.button
-              key={filter.key}
-              onClick={() => {
-                playClick();
-                setActiveFilter(filter.key);
-              }}
-              className={`px-5 py-2.5 rounded-full text-xs font-mono tracking-wider transition-all duration-300 border ${
-                activeFilter === filter.key
-                  ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#e8c77a] shadow-[0_0_20px_rgba(197,160,89,0.2)]'
-                  : 'border-white/10 bg-white/[0.02] text-[#f0ede8]/70 hover:border-[#c5a059]/40 hover:text-[#f0ede8]'
-              }`}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-            >
-              {getFilterLabel(filter)}
-            </motion.button>
-          ))}
+          {filters.map((filter) => {
+            const isActive = activeFilter === filter.key;
+            return (
+              <button
+                key={filter.key}
+                type="button"
+                onClick={() => setActiveFilter(filter.key)}
+                aria-pressed={isActive}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[12.5px] transition-all duration-300 ${
+                  isActive
+                    ? 'border-[#c5a059]/60 bg-[#c5a059]/[0.12] text-[#e0c48f]'
+                    : 'border-white/[0.08] bg-white/[0.015] text-[#a8a59d] hover:border-white/20 hover:text-[#edeae4]'
+                }`}
+              >
+                {language === 'fr' ? filter.labelFr : filter.labelEn}
+                <span
+                  className={`font-mono text-[10px] ${
+                    isActive ? 'text-[#c5a059]' : 'text-[#85837c]'
+                  }`}
+                >
+                  {countFor(filter.key)}
+                </span>
+              </button>
+            );
+          })}
         </motion.div>
 
-        {/* Projects Grid */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          layout
-        >
+        {/* Grid */}
+        <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
               <AwwwardsProjectCard
@@ -145,30 +120,29 @@ export function Portfolio() {
                 project={project}
                 index={index}
                 language={language}
-                viewProjectLabel={(t('portfolio.viewProject') as string) || 'Explorer le Système'}
+                viewProjectLabel={(t('portfolio.viewProject') as string) || 'Voir le projet'}
               />
             ))}
           </AnimatePresence>
         </motion.div>
 
-        {/* Bottom CTA */}
+        {/* Catalogue CTA */}
         <motion.div
-          className="mt-16 text-center"
-          initial={{ opacity: 0, y: 30 }}
+          className="mt-12 flex flex-col items-center gap-3"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 1 }}
+          transition={{ delay: 0.2, duration: 0.7 }}
         >
           <MotionLink
             to="/projects"
-            onClick={playClick}
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-xs font-mono font-semibold tracking-wider bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#D4B57A] text-[#1A1200] shadow-[0_4px_25px_rgba(197,160,89,0.3)] hover:scale-105 active:scale-95 transition-all group"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
             onMouseEnter={preloadProjectsPage}
+            className="btn-ghost h-11 px-6 text-[13px]"
           >
-            <span>{language === 'fr' ? 'Explorer les 26 Réalisations' : 'Explore All 26 Architectures'}</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            {language === 'fr'
+              ? `Parcourir les ${projects.length} projets`
+              : `Browse all ${projects.length} projects`}
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </MotionLink>
         </motion.div>
       </div>
@@ -177,4 +151,3 @@ export function Portfolio() {
 }
 
 Portfolio.displayName = 'Portfolio';
-

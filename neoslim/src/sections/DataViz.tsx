@@ -25,12 +25,12 @@ const chartData: ChartData<'radar'> = {
       label: 'Score Antigravity',
       data: [98, 100, 100, 100, 95, 98],
       backgroundColor: 'rgba(197, 134, 78, 0.2)',
-      borderColor: '#C5864E',
+      borderColor: '#c5a059',
       borderWidth: 2,
-      pointBackgroundColor: '#C5864E',
-      pointBorderColor: '#F2F2F2',
-      pointHoverBackgroundColor: '#F2F2F2',
-      pointHoverBorderColor: '#C5864E',
+      pointBackgroundColor: '#c5a059',
+      pointBorderColor: '#f0ede8',
+      pointHoverBackgroundColor: '#f0ede8',
+      pointHoverBorderColor: '#c5a059',
       pointRadius: 4,
       pointHoverRadius: 6,
     },
@@ -38,10 +38,10 @@ const chartData: ChartData<'radar'> = {
       label: 'Moyenne Industrie',
       data: [65, 70, 75, 80, 60, 70],
       backgroundColor: 'rgba(161, 161, 170, 0.1)',
-      borderColor: '#A1A1AA',
+      borderColor: '#a8a59d',
       borderWidth: 1,
       borderDash: [5, 5],
-      pointBackgroundColor: '#A1A1AA',
+      pointBackgroundColor: '#a8a59d',
       pointBorderColor: 'transparent',
       pointRadius: 3,
       pointHoverRadius: 5,
@@ -58,8 +58,8 @@ const chartOptions: ChartOptions<'radar'> = {
     },
     tooltip: {
       backgroundColor: 'rgba(10, 10, 11, 0.9)',
-      titleColor: '#F2F2F2',
-      bodyColor: '#C5864E',
+      titleColor: '#f0ede8',
+      bodyColor: '#c5a059',
       borderColor: 'rgba(197, 134, 78, 0.3)',
       borderWidth: 1,
       padding: 12,
@@ -78,7 +78,7 @@ const chartOptions: ChartOptions<'radar'> = {
         color: 'rgba(197, 134, 78, 0.1)',
       },
       pointLabels: {
-        color: '#A1A1AA',
+        color: '#a8a59d',
         font: {
           family: 'Space Mono',
           size: 11,
@@ -109,7 +109,7 @@ export function DataViz() {
   const { t } = useI18n();
 
   return (
-    <section id="dataviz" className="relative py-32 bg-[#0A0A0B] overflow-hidden">
+    <section id="dataviz" className="relative py-32 bg-[#08090c] overflow-hidden">
       {/* Background Gradient */}
       <div className="absolute inset-0">
         <motion.div
@@ -139,7 +139,7 @@ export function DataViz() {
           transition={{ duration: 1, ease: easeAntigravity }}
         >
           <motion.span
-            className="inline-block font-mono text-sm text-[#C5864E] tracking-widest uppercase mb-4"
+            className="inline-block font-mono text-sm text-[#c5a059] tracking-widest uppercase mb-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -147,11 +147,11 @@ export function DataViz() {
           >
             {t('dataViz.subtitle') as string}
           </motion.span>
-          <h2 className="font-serif text-5xl md:text-7xl font-bold text-[#F2F2F2] mb-6">
+          <h2 className="font-serif text-5xl md:text-7xl font-bold text-[#f0ede8] mb-6">
             {t('dataViz.title') as string}{' '}
             <span className="italic gradient-text">Excellence</span>
           </h2>
-          <p className="text-[#A1A1AA] text-lg max-w-2xl mx-auto">
+          <p className="text-[#a8a59d] text-lg max-w-2xl mx-auto">
             {t('dataViz.description') as string}
           </p>
         </motion.div>
@@ -160,7 +160,7 @@ export function DataViz() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Chart Container */}
           <motion.div
-            className="luxury-card relative p-6 sm:p-8 bg-[#0a0a14]/80 border border-white/[0.08]"
+            className="luxury-card relative p-6 sm:p-8 bg-[#0b0d12]/80 border border-white/[0.08]"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: '-80px' }}
@@ -261,15 +261,15 @@ export function DataViz() {
         >
           <div className="inline-block">
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-12 h-[1px] bg-[#C5864E]/50" />
-              <span className="font-mono text-xs text-[#C5864E] tracking-widest uppercase">
+              <div className="w-12 h-[1px] bg-[#c5a059]/50" />
+              <span className="font-mono text-xs text-[#c5a059] tracking-widest uppercase">
                 Lighthouse Score
               </span>
-              <div className="w-12 h-[1px] bg-[#C5864E]/50" />
+              <div className="w-12 h-[1px] bg-[#c5a059]/50" />
             </div>
-            <p className="font-serif text-3xl md:text-4xl text-[#F2F2F2] italic">
+            <p className="font-serif text-3xl md:text-4xl text-[#f0ede8] italic">
               "La perfection n'est pas un détail, c'est{' '}
-              <span className="text-[#C5864E]">tout</span>"
+              <span className="text-[#c5a059]">tout</span>"
             </p>
           </div>
         </motion.div>
