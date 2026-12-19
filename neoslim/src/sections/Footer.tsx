@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
-import { Github, Linkedin, Mail, ArrowUpRight, Lock } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
 import { SovereignBrandMark } from '../components/SovereignBrandMark';
 
 const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -145,13 +145,6 @@ export function Footer() {
           <p className="font-mono text-[10.5px] tracking-wide text-[#85837c]">
             © {new Date().getFullYear()} Mohamed Slimani — {t('footer.rights') as string}
           </p>
-          <a
-            href="/admin"
-            className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[#85837c] transition-colors hover:text-[#c5a059]"
-          >
-            <Lock className="h-3 w-3" aria-hidden="true" />
-            Console
-          </a>
         </div>
       </div>
     </footer>
