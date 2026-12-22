@@ -138,15 +138,18 @@ export function ProjectsPage() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [id, handleCloseModal]);
 
-  // Prevent scroll when modal is open
+  // Prevent background page scroll (including Lenis) when modal is open
   useEffect(() => {
     if (id) {
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
     return () => {
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, [id]);
 
@@ -339,7 +342,8 @@ export function ProjectsPage() {
       <AnimatePresence>
         {id && activeProject && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-start justify-center p-4 md:p-8 pt-8 md:pt-14 pb-16 bg-black/90 backdrop-blur-md overflow-y-auto"
+            data-lenis-prevent
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/90 backdrop-blur-md overflow-hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -347,7 +351,8 @@ export function ProjectsPage() {
           >
             {/* Modal Container */}
             <motion.div
-              className="rounded-3xl w-full max-w-5xl bg-[#08090c] border border-[#c5a059]/35 overflow-hidden relative shadow-[0_25px_80px_rgba(0,0,0,0.9),0_0_40px_rgba(197,160,89,0.15)] my-auto shrink-0"
+              data-lenis-prevent
+              className="rounded-3xl w-full max-w-5xl max-h-[90vh] bg-[#08090c] border border-[#c5a059]/35 overflow-hidden relative shadow-[0_25px_80px_rgba(0,0,0,0.9),0_0_40px_rgba(197,160,89,0.15)] flex flex-col"
               initial={{ scale: 0.95, y: 30, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.95, y: 30, opacity: 0 }}
@@ -357,15 +362,15 @@ export function ProjectsPage() {
               {/* Close Button overlay */}
               <button
                 onClick={handleCloseModal}
-                className="absolute top-5 right-5 md:top-7 md:right-7 z-30 p-2.5 rounded-full bg-[#08090c]/80 border border-white/10 hover:border-[#c5a059] text-[#f0ede8]/70 hover:text-[#f0ede8] transition-all"
+                className="absolute top-4 right-4 md:top-6 md:right-6 z-30 p-2.5 rounded-full bg-[#08090c]/85 border border-white/10 hover:border-[#c5a059] text-[#f0ede8]/70 hover:text-[#f0ede8] transition-all"
                 title="Close (Esc)"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="grid grid-cols-1 md:grid-cols-12">
+              <div className="grid grid-cols-1 md:grid-cols-12 min-h-0 flex-1 overflow-y-auto md:overflow-hidden overscroll-contain">
                 {/* Visual Section - 5cols */}
-                <div className="md:col-span-5 relative aspect-[4/3] md:aspect-auto md:min-h-[520px] overflow-hidden bg-[#0b0d12] flex items-center justify-center p-4">
+                <div className="md:col-span-5 relative aspect-[4/3] md:aspect-auto md:min-h-0 md:max-h-[90vh] overflow-hidden bg-[#0b0d12] flex items-center justify-center p-4 shrink-0">
                   {showModalVideo && activeProject.videoUrl ? (
                     <video src={activeProject.videoUrl} controls autoPlay playsInline className="w-full h-full object-contain rounded-xl z-20 relative" />
                   ) : (
@@ -421,7 +426,10 @@ export function ProjectsPage() {
                 </div>
 
                 {/* Content Section - 7cols */}
-                <div className="md:col-span-7 p-8 md:p-10 flex flex-col justify-between max-h-[85vh] md:max-h-none overflow-y-auto bg-[#0b0d12]/60">
+                <div
+                  data-lenis-prevent
+                  className="md:col-span-7 p-6 md:p-10 flex flex-col justify-between min-h-0 md:max-h-[90vh] md:overflow-y-auto overscroll-contain bg-[#0b0d12]/60"
+                >
                   <div>
                     {/* Header score */}
                     <div className="flex items-center justify-between mb-4 pr-12 md:pr-16">
