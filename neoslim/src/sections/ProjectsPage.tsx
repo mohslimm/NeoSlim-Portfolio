@@ -5,7 +5,7 @@ import { ArrowLeft, Star, ArrowUpRight, X, Globe, Search } from 'lucide-react';
 import { useI18n } from '../contexts/I18nContext';
 import { useProjectStore } from '../stores/useProjectStore';
 import type { ProjectCategory } from '../data/projectsData';
-import { playClick, playChime, playSubtleThud } from '../lib/soundFx';
+import { playClick, playSubtleThud } from '../lib/soundFx';
 import { SovereignBrandMark } from '../components/SovereignBrandMark';
 import { categoryLabel } from '../lib/labels';
 
@@ -507,11 +507,8 @@ export function ProjectsPage() {
                     </div>
                   </div>
 
-                  {/* CTA Buttons — filter out dead *.neoslim.online placeholders and private/404 repos */}
+                  {/* CTA Buttons — filter out private/404 repos */}
                   {(() => {
-                    const liveDemo = activeProject.demoUrl && !activeProject.demoUrl.includes('neoslim.online')
-                      ? activeProject.demoUrl
-                      : undefined;
                     const PRIVATE_OR_DEAD_GH = [
                       'Cabinet-Slimani-Legal-AI',
                       'Aegis-Alpha-MT5-Bridge',
@@ -529,18 +526,6 @@ export function ProjectsPage() {
 
                     return (
                       <div className="flex flex-wrap gap-3 pt-2">
-                        {liveDemo && (
-                          <a
-                            href={liveDemo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={playChime}
-                            className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#D4B57A] text-[#1a1408] transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] shadow-[0_2px_12px_rgba(197,160,89,0.3)]"
-                          >
-                            <ArrowUpRight className="w-4 h-4" />
-                            <span>{language === 'fr' ? 'Voir le projet live' : 'View Live Project'}</span>
-                          </a>
-                        )}
                         {liveGh && (
                           <a
                             href={liveGh}
