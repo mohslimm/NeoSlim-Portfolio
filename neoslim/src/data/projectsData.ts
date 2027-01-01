@@ -54,7 +54,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Agent Vocal Bilingue Temps Réel & Qualification Juridique Automatisée',
     keyAchievementEn: 'Real-Time Bilingual Voice AI & Autonomous Legal Triage',
     githubUrl: 'https://github.com/mohslimm/Cabinet-Slimani-Legal-AI',
-    demoUrl: 'https://al-mouhami.neoslim.online',
     isFlagship: true,
   },
   {
@@ -78,7 +77,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Latence IPC <1ms & Coupe-Circuit Matériel Drawdown 2%',
     keyAchievementEn: 'Sub-Millisecond IPC Latency & Automated 2% Drawdown Circuit Breaker',
     githubUrl: 'https://github.com/mohslimm/Aegis-Alpha-MT5-Bridge',
-    demoUrl: 'https://aegis-alpha.neoslim.online',
     isFlagship: true,
   },
   {
@@ -126,7 +124,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Routage LLM Hybride Multi-Fournisseurs & Softphone VoIP Intégré',
     keyAchievementEn: 'Multi-Provider Hybrid LLM Routing & Integrated WebRTC Softphone',
     githubUrl: 'https://github.com/mohslimm/stonelink',
-    demoUrl: 'https://stonelink.neoslim.online',
     isFlagship: true,
   },
   {
@@ -148,7 +145,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Réduction de 82% des Commandes Fantômes & Couverture 58 Wilayas',
     keyAchievementEn: '82% Reduction in Bogus Orders & 58 Wilayas Logistic Integration',
     githubUrl: 'https://github.com/mohslimm/kachef',
-    demoUrl: 'https://kachef.neoslim.online',
     isFlagship: true,
   },
   {
@@ -169,7 +165,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Score Lighthouse 100% & Design System Quiet Luxury',
     keyAchievementEn: '100% Lighthouse Score & Bespoke Quiet Luxury Design System',
     githubUrl: 'https://github.com/mohslimm/vespera-luxury-brokerage',
-    demoUrl: 'https://tropical-boat.vercel.app/',
+    demoUrl: 'https://tropical-boat.vercel.app',
     isFlagship: true,
   },
   {
@@ -190,7 +186,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Architecture Multi-Tenant Résiliente & Dispatch Temps Réel',
     keyAchievementEn: 'Resilient Multi-Tenant Isolation & Real-Time Operational Dispatch',
     githubUrl: 'https://github.com/mohslimm/resort-os',
-    demoUrl: 'https://resortos.neoslim.online',
     isFlagship: true,
   },
   {
@@ -212,7 +207,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Automatisation à 100% de la Quittance et Scoring de Solvabilité IA',
     keyAchievementEn: '100% Automated Rent Receipts & AI-Driven Solvency Scoring',
     githubUrl: 'https://github.com/mohslimm/gestia',
-    demoUrl: 'https://gestia.neoslim.online',
     isFlagship: true,
   },
   {
@@ -233,7 +227,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Portail Client Sécurisé Chiffré & Score SEO 100/100',
     keyAchievementEn: 'End-to-End Encrypted Legal Portal & 100/100 SEO Score',
     githubUrl: 'https://github.com/mohslimm/cabinet-morel',
-    demoUrl: 'https://cabinetmorel.neoslim.online',
   },
   {
     id: 'commercia',
@@ -253,7 +246,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Mode Hors-Ligne Total & Support Périphériques ESC/POS',
     keyAchievementEn: '100% Offline Resilience & Native ESC/POS Hardware Drivers',
     githubUrl: 'https://github.com/mohslimm/commercia',
-    demoUrl: 'https://commercia.neoslim.online',
   },
   {
     id: 'autoshine-pro',
@@ -273,7 +265,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Direction Artistique Premium & Réservation Fluide en 3 Clics',
     keyAchievementEn: 'Tailored Luxury Art Direction & 3-Step Booking Funnel',
     githubUrl: 'https://github.com/mohslimm/autoshine-pro',
-    demoUrl: 'https://autoshine.neoslim.online',
+    demoUrl: 'https://autoshine-pro-auto.vercel.app',
   },
   {
     id: 'parfait-voyage',
@@ -293,7 +285,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Expérience Voyage Immersive & Optimisation Mobile Rapide',
     keyAchievementEn: 'Immersive Travel Showcase & Sub-Second Mobile Performance',
     githubUrl: 'https://github.com/mohslimm/parfait-voyage',
-    demoUrl: 'https://parfaitvoyage.neoslim.online',
+    demoUrl: 'https://parfait-voyage.vercel.app',
   },
   {
     id: 'essente',
@@ -313,7 +305,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Esthétique Minimaliste Haut de Gamme & API Modulaire',
     keyAchievementEn: 'Refined Minimalist Luxury Aesthetic & Modular API Structure',
     githubUrl: 'https://github.com/mohslimm/essente-web',
-    demoUrl: 'https://essente.neoslim.online',
   },
   {
     id: 'al-lamea',
@@ -333,7 +324,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Internationalisation Trilingue avec Support RTL Natif',
     keyAchievementEn: 'Full Trilingual Localization with Native RTL Typography',
     githubUrl: 'https://github.com/mohslimm/al-lamea',
-    demoUrl: 'https://allamea.neoslim.online',
+    demoUrl: 'https://al-lamea.vercel.app',
   },
 
   {
@@ -354,7 +345,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Accélération du Chiffre d\'Affaires (+34%) & Plan de Salle Temps Réel',
     keyAchievementEn: '+34% Table Turnover Acceleration & Real-Time Floorplan Matrix',
     githubUrl: 'https://github.com/mohslimm/menuflow-luxury',
-    demoUrl: 'https://menuflow.neoslim.online',
     isFlagship: true,
   },
   {
@@ -375,7 +365,6 @@ export const allProjects: ProjectItem[] = [
     keyAchievementFr: 'Réconciliation à 100% sans Écart & Sécurisation IoT Géolocalisée',
     keyAchievementEn: '100% Flawless Cash Reconciliation & Geofenced IoT Vault Integration',
     githubUrl: 'https://github.com/mohslimm/livreur-cash',
-    demoUrl: 'https://livreurcash.neoslim.online',
   },
   // ==========================================
   // STEPPING STONES AGENCY — BESPOKE NICHE PACK (C:\dev\Stepping Stone)
@@ -403,6 +392,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'Editorial Art Direction & High-Ticket Consultation Pipeline',
     isNichePack: true,
     nicheSector: 'Architecture & Design Intérieur',
+    demoUrl: 'https://ss-interior-studio.vercel.app',
   },
   {
     id: 'niche-scottsdale-plastics',
@@ -427,6 +417,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'High-Precision Before/After Sliders & Discreet Intake Flow',
     isNichePack: true,
     nicheSector: 'Chirurgie Plastique & Médecine Esthétique',
+    demoUrl: 'https://ss-plastic-surgery.vercel.app',
   },
   {
     id: 'niche-monaco-rentals',
@@ -447,6 +438,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'VIP Concierge Digital Hub & Sub-Second Page Transitions',
     isNichePack: true,
     nicheSector: 'Location Immobilière Ultra-Luxe',
+    demoUrl: 'https://ss-luxury-rentals.vercel.app',
   },
   {
     id: 'niche-dubai-supercars',
@@ -467,6 +459,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: '3-Step Instant Vehicle Reservation & Fortified Deposit Flow',
     isNichePack: true,
     nicheSector: 'Supercars & Véhicules d\'Exception',
+    demoUrl: 'https://ss-exotic-fleet.vercel.app',
   },
   {
     id: 'niche-swiss-wealth',
@@ -487,6 +480,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'Ultra-Confidential Aesthetic & Capital Preservation Simulator',
     isNichePack: true,
     nicheSector: 'Banque Privée & Gestion de Fortune',
+    demoUrl: 'https://ss-swiss-wealth.vercel.app',
   },
   {
     id: 'niche-aspen-chalets',
@@ -507,6 +501,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'Interactive Slope Proximity Maps & VIP Private Tour Booking',
     isNichePack: true,
     nicheSector: 'Immobilier de Montagne de Prestige',
+    demoUrl: 'https://ss-alpine-estates.vercel.app',
   },
   {
     id: 'niche-manhattan-law',
@@ -527,6 +522,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'M&A Deal Tombstones Showcase & Encrypted Executive Funnel',
     isNichePack: true,
     nicheSector: 'Droit des Affaires & Fusions-Acquisitions',
+    demoUrl: 'https://ss-corporate-law.vercel.app',
   },
   {
     id: 'niche-london-dermatology',
@@ -547,6 +543,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'Interactive Treatment Diagnostic Tool & Seamless Clinic Booking',
     isNichePack: true,
     nicheSector: 'Dermatologie Esthétique & Laser',
+    demoUrl: 'https://ss-dermatology.vercel.app',
   },
   {
     id: 'niche-miami-medspa',
@@ -567,6 +564,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'Longevity Protocol Customizer & VIP Membership Funnel',
     isNichePack: true,
     nicheSector: 'Médecine Régénérative & MedSpa',
+    demoUrl: 'https://ss-medspa-miami.vercel.app',
   },
   {
     id: 'niche-hamptons-real-estate',
@@ -587,6 +585,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'Discreet Off-Market Portfolio Gate & 99% Lighthouse Score',
     isNichePack: true,
     nicheSector: 'Immobilier de Prestige Littoral',
+    demoUrl: 'https://ss-waterfront-estates.vercel.app',
   },
   {
     id: 'niche-marbella-estates',
@@ -607,6 +606,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'Instant Bilingual Experience & Curated La Zagaleta Showcase',
     isNichePack: true,
     nicheSector: 'Immobilier Résidentiel Méditerranéen',
+    demoUrl: 'https://ss-marbella-estates.vercel.app',
   },
   {
     id: 'niche-family-office-london',
@@ -627,6 +627,7 @@ export const allProjects: ProjectItem[] = [
     keyAchievementEn: 'British Heritage Art Direction & High-Security Advisory Funnel',
     isNichePack: true,
     nicheSector: 'Family Office & Conseil en Succession',
+    demoUrl: 'https://ss-family-office.vercel.app',
   },
   {
     id: 'niche-mediterranean-estates',
@@ -648,6 +649,7 @@ export const allProjects: ProjectItem[] = [
     isNichePack: true,
     nicheSector: 'Îles Privées & Domaines Côtiers',
     location: 'Baléares & Côte d\'Azur',
+    demoUrl: 'https://ss-sol-y-mar.vercel.app',
   },
   // ==========================================
   // CAPTURES LIVE & DÉMOS VIDÉO STUDIO (2026)
