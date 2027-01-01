@@ -140,7 +140,7 @@ export const ArchitectureConsole = memo(function ArchitectureConsole() {
       case 'contact':
         newHistory.push(
           { type: 'gold', text: 'DIRECT CHANNELS:' },
-          { type: 'success', text: '  Email:     neoslim.dev@gmail.com' },
+          { type: 'success', text: '  Email:     mohamed.slimani.contact@gmail.com' },
           { type: 'success', text: '  LinkedIn:  linkedin.com/in/mohamed-slimani-' },
           { type: 'success', text: '  Location:  Montréal, QC (Open to Global Remote / Relocation)' }
         );

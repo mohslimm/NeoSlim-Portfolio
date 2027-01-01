@@ -72,7 +72,7 @@ export const AwwwardsProjectCard = memo(
               <button
                 type="button"
                 onClick={() => setShowVideo(true)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#edeae4] px-3 py-1.5 font-mono text-[10px] font-medium text-[#17120a] transition-colors hover:bg-white"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#edeae4] px-3.5 py-1.5 font-mono text-[10px] font-medium text-[#17120a] transition-colors hover:bg-white"
               >
                 <Play className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
                 {language === 'fr' ? 'Démo' : 'Demo'}
