@@ -109,7 +109,7 @@ export function ProjectsPage() {
     { key: 'development', label: language === 'fr' ? 'Développement SaaS' : 'SaaS Development' },
     { key: 'productivity', label: language === 'fr' ? 'Systèmes ERP' : 'ERP Systems' },
     { key: 'design', label: language === 'fr' ? 'Design & Audits' : 'Design & Audits' },
-    { key: 'niches', label: language === 'fr' ? 'Pack Niches Stepping Stones (13)' : 'Stepping Stones Niche Pack (13)' },
+    { key: 'niches', label: language === 'fr' ? 'Niches (13)' : 'Niches (13)' },
   ];
 
   // Close modal callback
@@ -186,7 +186,7 @@ export function ProjectsPage() {
 
           {/* Inline Category Pills */}
           <nav
-            className="order-3 -mx-1 flex w-full items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 pt-1 lg:order-none lg:mx-0 lg:w-auto lg:py-0.5"
+            className="order-3 flex w-full flex-wrap items-center gap-1.5 pb-0.5 pt-1 lg:order-none lg:w-auto lg:py-0.5"
             aria-label="Filtres projets"
           >
             {filters.map((filter) => (
@@ -196,7 +196,7 @@ export function ProjectsPage() {
                   playClick();
                   setActiveFilter(filter.key);
                 }}
-                className={`px-3 py-1.5 rounded-full text-xs font-mono whitespace-nowrap transition-all border ${
+                className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-mono whitespace-nowrap transition-all border ${
                   activeFilter === filter.key
                     ? 'bg-[#c5a059] text-[#17120a] font-bold border-[#c5a059] shadow-[0_0_16px_rgba(197,160,89,0.32)]'
                     : 'bg-white/[0.03] border-white/10 text-[#c3c0b8] hover:border-[#c5a059]/40 hover:text-white'
