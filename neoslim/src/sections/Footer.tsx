@@ -135,7 +135,7 @@ export function Footer() {
                   {CONTACT_EMAIL}
                 </a>
               </li>
-              <li>Montréal, Québec</li>
+              <li>Remote · Worldwide</li>
               <li className="flex items-center gap-2 text-[#8f8d86]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" aria-hidden="true" />
                 {isFr ? 'Ouvert aux projets' : 'Open for projects'}

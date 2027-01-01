@@ -198,7 +198,7 @@ export function Navigation() {
               </button>
 
               <p className="mt-4 text-center font-mono text-[10px] tracking-widest text-[#8f8d86]">
-                mohamed.slimani.contact@gmail.com · Montréal
+                mohamed.slimani.contact@gmail.com · Remote · Worldwide
               </p>
             </motion.nav>
           </motion.div>

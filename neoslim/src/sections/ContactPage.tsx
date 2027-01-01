@@ -91,8 +91,8 @@ export const ContactPage = memo(() => {
         accent={isFr ? 'architecture' : 'architecture'}
         description={
           isFr
-            ? 'Décrivez votre contexte technique ou votre besoin business. Réponse directe sous 48 h ouvrées depuis Montréal.'
-            : 'Share your technical scope or business goals. Direct response within 48 business hours from Montreal.'
+            ? 'Décrivez votre contexte technique ou votre besoin business. Réponse directe sous 48 h ouvrées (Remote · Worldwide).'
+            : 'Share your technical scope or business goals. Direct response within 48 business hours (Remote · Worldwide).'
         }
       />
 
@@ -285,7 +285,7 @@ export const ContactPage = memo(() => {
             <div className="rounded-2xl border border-white/[0.08] bg-[#0b0d12] p-6">
               <div className="flex items-center gap-2 font-mono text-xs text-[#c3c0b8]">
                 <MapPin className="h-4 w-4 text-[#c5a059]" aria-hidden="true" />
-                <span>Montréal, QC, Canada · Remote International</span>
+                <span>Remote · Worldwide</span>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-[#8f8d86]">
                 {isFr
