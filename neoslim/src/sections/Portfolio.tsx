@@ -10,7 +10,7 @@ import { useProjectStore } from '../stores/useProjectStore';
 const MotionLink = motion.create(Link);
 const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-type FilterMode = 'elite' | 'all' | 'development' | 'productivity' | 'niches';
+type FilterMode = 'elite' | 'all' | 'development' | 'productivity' | 'niches' | 'design';
 
 const ELITE_IDS = [
   'el-mouhami-pro',
@@ -32,6 +32,7 @@ export function Portfolio() {
     { key: 'development', labelFr: 'SaaS & IA', labelEn: 'SaaS & AI' },
     { key: 'productivity', labelFr: 'ERP & métier', labelEn: 'ERP & Ops' },
     { key: 'niches', labelFr: 'Verticales', labelEn: 'Verticals' },
+    { key: 'design', labelFr: 'Design & Audits', labelEn: 'Design & Audits' },
   ];
 
   const filteredProjects = useMemo(() => {
@@ -92,7 +93,7 @@ export function Portfolio() {
                 type="button"
                 onClick={() => setActiveFilter(filter.key)}
                 aria-pressed={isActive}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[12.5px] transition-all duration-300 ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[12.5px] transition-all duration-300 ${
                   isActive
                     ? 'border-[#c5a059]/60 bg-[#c5a059]/[0.12] text-[#e0c48f]'
                     : 'border-white/[0.08] bg-white/[0.015] text-[#a8a59d] hover:border-white/20 hover:text-[#edeae4]'

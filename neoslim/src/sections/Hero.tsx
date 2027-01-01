@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
-import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Cpu } from 'lucide-react';
 import { ScrambleText } from '../components/ScrambleText';
 import { allProjects } from '../data/projectsData';
 
@@ -35,7 +36,7 @@ export function Hero() {
       value: String(allProjects.filter((p) => p.isNichePack).length),
       label: language === 'fr' ? 'secteurs couverts' : 'industry sectors',
     },
-    { value: 'FR · EN · AR', label: language === 'fr' ? 'langues de travail' : 'working languages' },
+    { value: 'FR · EN', label: language === 'fr' ? 'langues de travail' : 'working languages' },
   ];
 
   return (
@@ -116,23 +117,22 @@ export function Hero() {
           {t('hero.subtitle') as string}
         </motion.p>
 
-        {/* Two clear actions only */}
+        {/* Clear primary actions */}
         <motion.div variants={itemVariants} className="mb-11 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-          <a href="#portfolio" className="btn-gold-cta inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm">
+          <Link to="/projects" className="btn-gold-cta inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-7 text-sm">
             {language === 'fr' ? 'Voir mes réalisations' : 'View my work'}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a href="#contact" className="btn-ghost h-12 px-7 text-sm">
-            {language === 'fr' ? 'Me contacter' : 'Get in touch'}
-          </a>
-          <a
-            href="/cv.pdf"
-            download="Mohamed_Slimani_CV.pdf"
-            className="btn-ghost inline-flex h-12 items-center justify-center gap-2 px-6 text-sm"
+          </Link>
+          <Link to="/simulator" className="btn-ghost inline-flex min-h-[48px] items-center justify-center gap-2 px-6 text-sm">
+            <Cpu className="h-4 w-4 text-[#c5a059]" aria-hidden="true" />
+            {language === 'fr' ? 'Simulateur d’architecture' : 'Architecture Simulator'}
+          </Link>
+          <Link
+            to="/contact"
+            className="btn-ghost inline-flex min-h-[48px] items-center justify-center gap-2 px-6 text-sm"
           >
-            <FileText className="h-4 w-4 text-[#c5a059]" aria-hidden="true" />
-            {language === 'fr' ? 'Mon CV' : 'Resume'}
-          </a>
+            {language === 'fr' ? 'Me contacter' : 'Get in touch'}
+          </Link>
         </motion.div>
 
         {/* Facts, not decoration */}

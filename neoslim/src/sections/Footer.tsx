@@ -1,29 +1,34 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
 import { Github, Linkedin, Mail, ArrowUpRight, Calendar } from 'lucide-react';
 import { SovereignBrandMark } from '../components/SovereignBrandMark';
 
+const CONTACT_EMAIL = 'mohamed.slimani.contact@gmail.com';
 const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const socialLinks = [
   { icon: Github, href: 'https://github.com/mohslimm', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/mohamed-slimani-', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:neoslim.dev@gmail.com', label: 'Email' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/mohamed-slimani-/', label: 'LinkedIn' },
+  { icon: Mail, href: `mailto:${CONTACT_EMAIL}`, label: 'Email' },
 ];
 
 const navLinks = [
-  { key: 'nav.home', fallback: 'Accueil', href: '#hero' },
-  { key: 'nav.portfolio', fallback: 'Portfolio', href: '#portfolio' },
-  { key: 'nav.approach', fallback: 'Approche', href: '#approach' },
-  { key: 'nav.skills', fallback: 'Compétences', href: '#skills' },
+  { key: 'nav.home', to: '/' },
+  { key: 'nav.portfolio', to: '/projects' },
+  { key: 'nav.approach', to: '/approach' },
+  { key: 'nav.skills', to: '/skills' },
+  { key: 'nav.simulator', to: '/simulator' },
+  { key: 'nav.offers', to: '/offers' },
+  { key: 'nav.contact', to: '/contact' },
 ];
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const isFr = language === 'fr';
 
   return (
     <footer id="contact" className="relative overflow-hidden border-t border-white/[0.06] bg-[#08090c] scroll-mt-24">
-      {/* Single, very soft glow — no pulsing blob */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px]"
         style={{
@@ -35,7 +40,7 @@ export function Footer() {
 
       <div className="page-shell relative">
         {/* CTA */}
-        <div className="py-20 text-center md:py-28">
+        <div className="py-20 text-center md:py-24">
           <motion.div
             className="mx-auto max-w-2xl"
             initial={{ opacity: 0, y: 24 }}
@@ -47,38 +52,30 @@ export function Footer() {
               Stepping Stones Agency · {t('footer.contact') as string}
             </span>
             <h2 className="section-title text-balance">
-              Bâtissons votre{' '}
+              {isFr ? 'Bâtissons votre ' : "Let's build your "}
               <span className="font-serif font-normal italic text-[#c5a059]">architecture</span>
             </h2>
             <p className="section-lead mx-auto mt-5 mb-9">
-              Architectures logicielles critiques, plateformes web à forte conversion ou refontes
-              d'interface. Décrivez votre contexte, je réponds sous 48 h.
+              {isFr
+                ? "Architectures logicielles critiques, plateformes web à forte conversion ou refontes d'interface. Décrivez votre contexte, je réponds sous 48 h."
+                : 'Mission-critical software architectures, high-conversion web platforms, or interface redesigns. Share your context, response within 48h.'}
             </p>
 
             <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <a
-                href="mailto:neoslim.dev@gmail.com?subject=Projet%20%E2%80%94%20Stepping%20Stones"
-                className="btn-gold-cta inline-flex h-12 items-center justify-center gap-2.5 rounded-full px-7 text-sm"
+              <Link
+                to="/contact"
+                className="btn-gold-cta inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-7 text-sm"
               >
-                neoslim.dev@gmail.com
+                {isFr ? 'Démarrer un projet' : 'Start a project'}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/mohamed-slimani-"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost h-12 px-6 text-sm"
-              >
-                <Linkedin className="h-4 w-4 text-[#c5a059]" aria-hidden="true" />
-                LinkedIn
-              </a>
-              <a
-                href="mailto:neoslim.dev@gmail.com?subject=Appel%20D%C3%A9couverte%20(15%20min)%20%E2%80%94%20Stepping%20Stones"
-                className="btn-ghost inline-flex h-12 items-center justify-center gap-2 px-6 text-sm"
+              </Link>
+              <Link
+                to="/simulator"
+                className="btn-ghost inline-flex min-h-[48px] items-center justify-center gap-2 px-6 text-sm"
               >
                 <Calendar className="h-4 w-4 text-[#c5a059]" aria-hidden="true" />
-                Réserver un appel (15 min)
-              </a>
+                {isFr ? 'Simuler mon projet' : 'Scope Simulator'}
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -101,7 +98,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] text-[#a8a59d] transition-colors hover:border-[#c5a059]/40 hover:text-[#e0c48f]"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.08] text-[#a8a59d] transition-colors hover:border-[#c5a059]/40 hover:text-[#e0c48f]"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -114,15 +111,15 @@ export function Footer() {
             <h3 className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#8f8d86]">
               {t('footer.navigation') as string}
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
               {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-[13.5px] text-[#c3c0b8] transition-colors hover:text-[#e0c48f]"
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="inline-flex min-h-[36px] items-center text-[13.5px] text-[#c3c0b8] transition-colors hover:text-[#e0c48f]"
                   >
                     {t(link.key) as string}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -134,14 +131,14 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-[13.5px] text-[#c3c0b8]">
               <li>
-                <a href="mailto:neoslim.dev@gmail.com" className="transition-colors hover:text-[#e0c48f]">
-                  neoslim.dev@gmail.com
+                <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-[#e0c48f]">
+                  {CONTACT_EMAIL}
                 </a>
               </li>
               <li>Montréal, Québec</li>
               <li className="flex items-center gap-2 text-[#8f8d86]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" aria-hidden="true" />
-                Ouvert aux projets
+                {isFr ? 'Ouvert aux projets' : 'Open for projects'}
               </li>
             </ul>
           </div>

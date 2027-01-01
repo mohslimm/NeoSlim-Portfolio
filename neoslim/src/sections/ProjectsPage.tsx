@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Star, ArrowUpRight, X, Globe, Search, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowLeft, Star, ArrowUpRight, X, Globe, Search } from 'lucide-react';
 import { useI18n } from '../contexts/I18nContext';
 import { useProjectStore } from '../stores/useProjectStore';
 import type { ProjectCategory } from '../data/projectsData';
@@ -488,34 +488,6 @@ export function ProjectsPage() {
                         </div>
                       )}
 
-                      {/* Technical Architecture Specs */}
-                      <div className="p-4 rounded-xl bg-white/[0.02] border border-[#c5a059]/25 space-y-2.5">
-                        <div className="flex items-center justify-between text-[11px] font-mono text-[#c5a059]">
-                          <span className="flex items-center gap-1.5">
-                            <ShieldCheck className="w-3.5 h-3.5 text-[#22c55e]" />
-                            <span>OWASP Hardened // Zero-Trust</span>
-                          </span>
-                          <span className="flex items-center gap-1 text-[#22c55e]">
-                            <Zap className="w-3 h-3" />
-                            <span>Grade A+ Performance</span>
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/5 font-mono text-[10px]">
-                          <div>
-                            <span className="text-[#f0ede8]/40 block text-[9px]">LATENCY</span>
-                            <span className="text-[#f0ede8] font-bold">&lt; 15ms</span>
-                          </div>
-                          <div>
-                            <span className="text-[#f0ede8]/40 block text-[9px]">UPTIME SLA</span>
-                            <span className="text-[#22c55e] font-bold">99.99%</span>
-                          </div>
-                          <div>
-                            <span className="text-[#f0ede8]/40 block text-[9px]">LIGHTHOUSE</span>
-                            <span className="text-[#e8c77a] font-bold">99 / 100</span>
-                          </div>
-                        </div>
-                      </div>
-
                       {/* Technical details / Stack */}
                       <div>
                         <h4 className="text-xs uppercase font-mono text-[#c5a059] tracking-wider mb-3">
@@ -535,35 +507,63 @@ export function ProjectsPage() {
                     </div>
                   </div>
 
-                  {/* CTA Buttons */}
-                  {(activeProject.demoUrl || activeProject.githubUrl) && (
-                    <div className="flex flex-wrap gap-3 pt-2">
-                      {activeProject.demoUrl && (
-                        <a
-                          href={activeProject.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={playChime}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#D4B57A] text-[#1a1408] transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] shadow-[0_2px_12px_rgba(197,160,89,0.3)]"
-                        >
-                          <ArrowUpRight className="w-4 h-4" />
-                          <span>{language === 'fr' ? 'Voir le projet live' : 'View Live Project'}</span>
-                        </a>
-                      )}
-                      {activeProject.githubUrl && (
-                        <a
-                          href={activeProject.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                  {/* CTA Buttons — filter out dead *.neoslim.online placeholders and private/404 repos */}
+                  {(() => {
+                    const liveDemo = activeProject.demoUrl && !activeProject.demoUrl.includes('neoslim.online')
+                      ? activeProject.demoUrl
+                      : undefined;
+                    const PRIVATE_OR_DEAD_GH = [
+                      'Cabinet-Slimani-Legal-AI',
+                      'Aegis-Alpha-MT5-Bridge',
+                      'stonelink',
+                      'nexus-horizon-erp',
+                      '/kachef',
+                      'livreur-cash',
+                      'Flyer-parfait-voyage',
+                    ];
+                    const liveGh =
+                      activeProject.githubUrl &&
+                      !PRIVATE_OR_DEAD_GH.some((slug) => activeProject.githubUrl?.toLowerCase().includes(slug.toLowerCase()))
+                        ? activeProject.githubUrl
+                        : undefined;
+
+                    return (
+                      <div className="flex flex-wrap gap-3 pt-2">
+                        {liveDemo && (
+                          <a
+                            href={liveDemo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={playChime}
+                            className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#B8924A] via-[#c5a059] to-[#D4B57A] text-[#1a1408] transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] shadow-[0_2px_12px_rgba(197,160,89,0.3)]"
+                          >
+                            <ArrowUpRight className="w-4 h-4" />
+                            <span>{language === 'fr' ? 'Voir le projet live' : 'View Live Project'}</span>
+                          </a>
+                        )}
+                        {liveGh && (
+                          <a
+                            href={liveGh}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={playClick}
+                            className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono border border-white/10 text-[#f0ede8]/80 hover:text-[#f0ede8] hover:border-[#c5a059]/50 transition-all duration-200 bg-white/[0.03]"
+                          >
+                            <Globe className="w-3.5 h-3.5 text-[#c5a059]" />
+                            <span>GitHub</span>
+                          </a>
+                        )}
+                        <Link
+                          to={`/contact?plan=${encodeURIComponent(activeProject.title)}`}
                           onClick={playClick}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono border border-white/10 text-[#f0ede8]/80 hover:text-[#f0ede8] hover:border-[#c5a059]/50 transition-all duration-200 bg-white/[0.03]"
+                          className="inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono border border-[#c5a059]/35 text-[#e0c48f] hover:bg-[#c5a059]/10 transition-all"
                         >
-                          <Globe className="w-3.5 h-3.5 text-[#c5a059]" />
-                          <span>GitHub</span>
-                        </a>
-                      )}
-                    </div>
-                  )}
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                          <span>{language === 'fr' ? 'Demander une démo / Architecture' : 'Request Architecture / Demo'}</span>
+                        </Link>
+                      </div>
+                    );
+                  })()}
 
                 </div>
               </div>

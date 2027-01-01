@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
 import { Check, Sparkles, Bot, Clock } from 'lucide-react';
@@ -129,13 +130,13 @@ export function MonetizedOffers() {
                 <span className="text-2xl sm:text-3xl font-mono font-bold text-[#e8c77a]">3 500 $ – 7 500 $</span>
                 <span className="text-xs font-mono text-[#f0ede8]/50 ml-1.5">CAD / EUR</span>
               </div>
-              <a
-                href="mailto:mohamed.slimani.contact@gmail.com?subject=Brief%20Projet%20Flagship%20Digital%20Quiet%20Luxury&body=Bonjour%20Mohamed,%20je%20souhaite%20r%C3%A9server%20un%20d%C3%A9ploiement%20Flagship%20Quiet%20Luxury..."
+              <Link
+                to="/contact?plan=flagship"
                 onClick={playClick}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl text-center text-xs font-bold tracking-wide text-[#1a1200] bg-gradient-to-r from-[#b8924a] via-[#c5a059] to-[#d4b57a] hover:from-[#c5a059] hover:to-[#e8c77a] transition-all shadow-lg hover:shadow-[0_0_25px_rgba(197,160,89,0.3)]"
+                className="w-full sm:w-auto inline-flex min-h-[44px] items-center justify-center px-6 py-3.5 rounded-xl text-center text-xs font-bold tracking-wide text-[#1a1200] bg-gradient-to-r from-[#b8924a] via-[#c5a059] to-[#d4b57a] hover:from-[#c5a059] hover:to-[#e8c77a] transition-all shadow-lg hover:shadow-[0_0_25px_rgba(197,160,89,0.3)]"
               >
                 {isFr ? 'Réserver ce Flagship →' : 'Book this Flagship →'}
-              </a>
+              </Link>
             </div>
           </motion.div>
 
@@ -203,13 +204,13 @@ export function MonetizedOffers() {
                 <span className="text-2xl sm:text-3xl font-mono font-bold text-emerald-400">2 500 $ – 5 000 $</span>
                 <span className="text-xs font-mono text-[#f0ede8]/50 ml-1.5">CAD / EUR</span>
               </div>
-              <a
-                href="mailto:mohamed.slimani.contact@gmail.com?subject=Brief%20Syst%C3%A8me%20Op%C3%A9rationnel%20IA%20n8n&body=Bonjour%20Mohamed,%20je%20souhaite%20d%C3%A9ployer%20un%20pipeline%20n8n%20d'automatisation..."
+              <Link
+                to="/contact?plan=ai-ops"
                 onClick={playClick}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl text-center text-xs font-bold tracking-wide text-[#060610] bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 transition-all shadow-lg hover:shadow-[0_0_25px_rgba(52,211,153,0.3)]"
+                className="w-full sm:w-auto inline-flex min-h-[44px] items-center justify-center px-6 py-3.5 rounded-xl text-center text-xs font-bold tracking-wide text-[#060610] bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 transition-all shadow-lg hover:shadow-[0_0_25px_rgba(52,211,153,0.3)]"
               >
                 {isFr ? 'Déployer le Système IA →' : 'Deploy AI Pipeline →'}
-              </a>
+              </Link>
             </div>
           </motion.div>
 
@@ -237,13 +238,13 @@ export function MonetizedOffers() {
             </p>
           </div>
 
-          <a
-            href="#simulator"
+          <Link
+            to="/simulator"
             onClick={playClick}
-            className="px-6 py-3.5 rounded-xl border border-[#c5a059] text-[#e8c77a] hover:bg-[#c5a059]/15 text-xs font-mono font-bold tracking-wider whitespace-nowrap transition-colors"
+            className="inline-flex min-h-[44px] items-center justify-center px-6 py-3.5 rounded-xl border border-[#c5a059] text-[#e8c77a] hover:bg-[#c5a059]/15 text-xs font-mono font-bold tracking-wider whitespace-nowrap transition-colors"
           >
             {isFr ? 'Simuler mon Projet →' : 'Simulate Scope →'}
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>

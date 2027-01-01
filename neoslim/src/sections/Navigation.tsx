@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
 import { Menu, X, Globe, ArrowUpRight, Terminal } from 'lucide-react';
@@ -7,17 +8,22 @@ import { SovereignBrandMark } from '../components/SovereignBrandMark';
 const easeAntigravity: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const navLinks = [
-  { label: 'nav.portfolio', href: '#portfolio', id: 'portfolio' },
-  { label: 'nav.approach', href: '#approach', id: 'approach' },
-  { label: 'nav.skills', href: '#skills', id: 'skills' },
-  { label: 'nav.contact', href: '#contact', id: 'contact' },
-];
+  { labelKey: 'nav.portfolio', to: '/projects' },
+  { labelKey: 'nav.approach', to: '/approach' },
+  { labelKey: 'nav.skills', to: '/skills' },
+  { labelKey: 'nav.simulator', to: '/simulator' },
+  { labelKey: 'nav.offers', to: '/offers' },
+] as const;
 
 export function Navigation() {
   const { t, toggleLanguage, language } = useI18n();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('');
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -26,28 +32,6 @@ export function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Highlight the section currently in view (no scroll-spy library needed)
-  useEffect(() => {
-    const sections = navLinks
-      .map((link) => document.getElementById(link.id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  // Lock body scroll while the mobile sheet is open
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
     return () => {
@@ -66,31 +50,35 @@ export function Navigation() {
         <div
           className={`mx-auto mt-3 flex h-[60px] max-w-page items-center justify-between rounded-full px-4 sm:px-6 transition-all duration-500 ${
             isScrolled
-              ? 'border border-white/[0.08] bg-[#08090c]/85 shadow-[0_12px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl'
-              : 'border border-transparent bg-transparent'
+              ? 'border border-white/[0.1] bg-[#08090c]/95 shadow-[0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl'
+              : 'border border-white/[0.05] bg-[#08090c]/75 backdrop-blur-md'
           }`}
         >
           {/* Brand */}
-          <a
-            href="#hero"
-            className="flex items-center rounded-full focus-visible:outline-none"
+          <Link
+            to="/"
+            className="flex min-h-[44px] items-center rounded-full focus-visible:outline-none"
+            aria-label="Mohamed Slimani — Accueil"
           >
             <SovereignBrandMark size="md" />
-          </a>
+          </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
+          <nav className="hidden items-center gap-6 lg:gap-7 md:flex" aria-label="Navigation principale">
             {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                data-active={activeSection === link.id}
-                className={`nav-link text-[13px] tracking-wide transition-colors ${
-                  activeSection === link.id ? 'text-[#edeae4]' : 'text-[#c3c0b8] hover:text-[#edeae4]'
-                }`}
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `nav-link inline-flex min-h-[44px] items-center text-[13px] tracking-wide transition-colors ${
+                    isActive
+                      ? 'text-[#e0c48f] font-medium'
+                      : 'text-[#c3c0b8] hover:text-[#edeae4]'
+                  }`
+                }
               >
-                {t(link.label) as string}
-              </a>
+                {t(link.labelKey) as string}
+              </NavLink>
             ))}
           </nav>
 
@@ -99,7 +87,7 @@ export function Navigation() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('archcli:open'))}
-              className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] text-[#a8a59d] transition-colors hover:border-[#c5a059]/40 hover:text-[#e0c48f] sm:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] text-[#a8a59d] transition-colors hover:border-[#c5a059]/40 hover:text-[#e0c48f] sm:flex"
               aria-label="Ouvrir la console d'architecture (ARCH-CLI)"
               title="ARCH-CLI"
             >
@@ -109,7 +97,7 @@ export function Navigation() {
             <button
               type="button"
               onClick={toggleLanguage}
-              className="flex h-9 items-center gap-1.5 rounded-full border border-white/[0.08] px-3 font-mono text-[11px] tracking-widest text-[#c3c0b8] transition-colors hover:border-[#c5a059]/40 hover:text-[#e0c48f]"
+              className="flex h-11 items-center gap-1.5 rounded-full border border-white/[0.08] px-3.5 font-mono text-[11px] tracking-widest text-[#c3c0b8] transition-colors hover:border-[#c5a059]/40 hover:text-[#e0c48f]"
               title="FR / EN"
             >
               <Globe className="h-3.5 w-3.5 text-[#c5a059]" aria-hidden="true" />
@@ -119,18 +107,18 @@ export function Navigation() {
               </span>
             </button>
 
-            <a
-              href="#contact"
-              className="btn-gold-cta hidden h-9 items-center gap-1.5 rounded-full px-4 text-[12px] lg:inline-flex"
+            <Link
+              to="/contact"
+              className="btn-gold-cta hidden h-10 items-center gap-1.5 rounded-full px-4 text-[12px] lg:inline-flex"
             >
               {language === 'fr' ? 'Me contacter' : 'Get in touch'}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            </Link>
 
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] text-[#edeae4] transition-colors hover:border-[#c5a059]/40 md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] text-[#edeae4] transition-colors hover:border-[#c5a059]/40 md:hidden"
               aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
@@ -167,31 +155,35 @@ export function Navigation() {
               <ul>
                 {navLinks.map((link, index) => (
                   <motion.li
-                    key={link.href}
+                    key={link.to}
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 + index * 0.05 }}
                   >
-                    <a
-                      href={link.href}
+                    <NavLink
+                      to={link.to}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-baseline justify-between border-b border-white/[0.06] py-4 font-sans text-xl font-medium text-[#edeae4]"
+                      className={({ isActive }) =>
+                        `flex min-h-[48px] items-baseline justify-between border-b border-white/[0.06] py-3.5 font-sans text-lg font-medium ${
+                          isActive ? 'text-[#e0c48f]' : 'text-[#edeae4]'
+                        }`
+                      }
                     >
-                      {t(link.label) as string}
+                      {t(link.labelKey) as string}
                       <span className="font-mono text-[10px] text-[#c5a059]">0{index + 1}</span>
-                    </a>
+                    </NavLink>
                   </motion.li>
                 ))}
               </ul>
 
-              <a
-                href="#contact"
+              <Link
+                to="/contact"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="btn-gold-cta mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm"
+                className="btn-gold-cta mt-6 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full text-sm"
               >
                 {language === 'fr' ? 'Démarrer un projet' : 'Start a project'}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </Link>
 
               <button
                 type="button"
@@ -199,14 +191,14 @@ export function Navigation() {
                   setIsMobileMenuOpen(false);
                   window.dispatchEvent(new CustomEvent('archcli:open'));
                 }}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.08] py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a59d] transition-colors hover:border-[#c5a059]/40 hover:text-[#e0c48f]"
+                className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/[0.08] py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#a8a59d] transition-colors hover:border-[#c5a059]/40 hover:text-[#e0c48f]"
               >
                 <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
                 ARCH-CLI
               </button>
 
               <p className="mt-4 text-center font-mono text-[10px] tracking-widest text-[#8f8d86]">
-                neoslim.dev@gmail.com · Montréal
+                mohamed.slimani.contact@gmail.com · Montréal
               </p>
             </motion.nav>
           </motion.div>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useI18n } from '../contexts/I18nContext';
 
@@ -68,13 +69,13 @@ export function Approach() {
                 : 'Three rules, applied to every project, from the trading terminal to the legal platform.'}
             </p>
 
-            <a
-              href="#contact"
-              className="mt-7 inline-flex items-center gap-2 text-[13px] text-[#c3c0b8] transition-colors hover:text-[#e0c48f]"
+            <Link
+              to="/contact"
+              className="mt-7 inline-flex min-h-[44px] items-center gap-2 text-[13px] text-[#c3c0b8] transition-colors hover:text-[#e0c48f]"
             >
               {fr ? 'En parler' : 'Talk about it'}
               <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           </motion.div>
 
           {/* Principles */}
