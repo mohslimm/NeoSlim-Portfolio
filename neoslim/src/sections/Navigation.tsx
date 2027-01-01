@@ -64,13 +64,13 @@ export function Navigation() {
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden items-center gap-6 lg:gap-7 md:flex" aria-label="Navigation principale">
+          <nav className="hidden items-center gap-5 lg:gap-7 lg:flex" aria-label="Navigation principale">
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `nav-link inline-flex min-h-[44px] items-center text-[13px] tracking-wide transition-colors ${
+                  `nav-link inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] tracking-wide transition-colors ${
                     isActive
                       ? 'text-[#e0c48f] font-medium'
                       : 'text-[#c3c0b8] hover:text-[#edeae4]'
@@ -118,7 +118,7 @@ export function Navigation() {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] text-[#edeae4] transition-colors hover:border-[#c5a059]/40 md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.08] text-[#edeae4] transition-colors hover:border-[#c5a059]/40 lg:hidden"
               aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
@@ -134,7 +134,7 @@ export function Navigation() {
         {isMobileMenuOpen && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-40 md:hidden"
+            className="fixed inset-0 z-40 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

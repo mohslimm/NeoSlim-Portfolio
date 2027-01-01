@@ -28,8 +28,7 @@ export function MonetizedOffers() {
         <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: easeAntigravity }}
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0f0f20] border border-[#c5a059]/30 text-xs font-mono text-[#c5a059]"
           >
@@ -39,8 +38,7 @@ export function MonetizedOffers() {
 
           <motion.h2
             initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: easeAntigravity }}
             className="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#f0ede8] tracking-tight leading-tight"
           >
@@ -52,8 +50,7 @@ export function MonetizedOffers() {
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: easeAntigravity }}
             className="text-[#f0ede8]/70 text-sm sm:text-base font-light leading-relaxed max-w-2xl mx-auto"
           >
@@ -68,10 +65,9 @@ export function MonetizedOffers() {
           
           {/* OFFRE 1: LE FLAGSHIP DIGITAL QUIET LUXURY */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: easeAntigravity }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: easeAntigravity }}
             className="p-8 sm:p-10 rounded-3xl bg-[#0a0a14]/90 border border-white/[0.08] hover:border-[#c5a059]/40 transition-all duration-500 flex flex-col justify-between relative overflow-hidden group shadow-[0_15px_50px_rgba(0,0,0,0.5)]"
           >
             <div className="absolute top-0 right-0 w-40 h-40 bg-[#c5a059]/10 rounded-full blur-3xl pointer-events-none" />
@@ -142,10 +138,9 @@ export function MonetizedOffers() {
 
           {/* OFFRE 2: SYSTÈME D'ACQUISITION & OPÉRATIONS IA (n8n) */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15, ease: easeAntigravity }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: easeAntigravity }}
             className="p-8 sm:p-10 rounded-3xl bg-[#0a0a14]/90 border border-white/[0.08] hover:border-emerald-500/40 transition-all duration-500 flex flex-col justify-between relative overflow-hidden group shadow-[0_15px_50px_rgba(0,0,0,0.5)]"
           >
             <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -220,7 +215,7 @@ export function MonetizedOffers() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.7, ease: easeAntigravity }}
           className="p-8 rounded-3xl bg-gradient-to-br from-[#0f0f20]/90 via-[#0a0a14] to-[#0f0f20]/90 border border-[#c5a059]/25 flex flex-col md:flex-row items-center justify-between gap-8"
         >
