@@ -96,7 +96,7 @@ export const ContactPage = memo(() => {
         }
       />
 
-      <section className="py-16 md:py-24">
+      <section className="py-8 md:py-12">
         <div className="page-shell grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left: Interactive Brief Form */}
           <motion.form

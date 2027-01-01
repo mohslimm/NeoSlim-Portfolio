@@ -18,7 +18,7 @@ export const PageHeader = memo(({ eyebrow, title, accent, description }: PageHea
   const isFr = language === 'fr';
 
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.06] bg-[#08090c] pt-32 pb-16 text-[#edeae4]">
+    <section className="relative overflow-hidden border-b border-white/[0.06] bg-[#08090c] pt-24 pb-8 text-[#edeae4]">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -30,7 +30,7 @@ export const PageHeader = memo(({ eyebrow, title, accent, description }: PageHea
       <div className="page-shell relative z-10">
         <Link
           to="/"
-          className="mb-8 inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#a8a59d] transition-colors hover:text-[#e0c48f]"
+          className="mb-4 inline-flex min-h-[44px] items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#a8a59d] transition-colors hover:text-[#e0c48f]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           {isFr ? 'Retour à l’accueil' : 'Back to Home'}

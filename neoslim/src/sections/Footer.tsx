@@ -40,7 +40,7 @@ export function Footer() {
 
       <div className="page-shell relative">
         {/* CTA */}
-        <div className="py-20 text-center md:py-24">
+        <div className="py-12 text-center md:py-16">
           <motion.div
             className="mx-auto max-w-2xl"
             initial={{ opacity: 0, y: 24 }}

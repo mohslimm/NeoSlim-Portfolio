@@ -2,14 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Aekiy Kagon';
-  src: url('/fonts/AekiyKagon.otf') format('opentype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 @layer base {
   :root {
     /* Stepping Stones — Quiet Luxury palette (single source of truth) */
@@ -75,7 +67,7 @@
     letter-spacing: -0.03em;
   }
 
-  .font-serif { font-family: 'Aekiy Kagon', 'Playfair Display', Georgia, serif; }
+  .font-serif { font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif; }
   .font-display { font-family: 'Montserrat', system-ui, sans-serif; }
   .font-sans { font-family: 'Montserrat', system-ui, sans-serif; }
   .font-mono { font-family: 'JetBrains Mono', monospace; }
@@ -99,7 +91,7 @@
   }
 
   .section-pad {
-    @apply py-20 md:py-28;
+    @apply py-12 md:py-16;
   }
 
   .eyebrow {

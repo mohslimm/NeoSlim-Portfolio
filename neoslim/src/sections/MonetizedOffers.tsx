@@ -12,7 +12,7 @@ export function MonetizedOffers() {
   const isFr = language === 'fr';
 
   return (
-    <section id="offres" className="relative py-28 md:py-36 bg-[#060610] text-[#f0ede8] overflow-hidden border-t border-white/[0.06]">
+    <section id="offres" className="relative py-10 md:py-14 bg-[#060610] text-[#f0ede8] overflow-hidden border-t border-white/[0.06]">
       {/* Background Volumetric Gold Glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div
@@ -25,7 +25,7 @@ export function MonetizedOffers() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

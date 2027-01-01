@@ -176,7 +176,7 @@ export const ScopeSchematic = memo(() => {
   return (
     <section
       id="simulator"
-      className="relative bg-[#08090c] py-16 md:py-24 text-[#edeae4]"
+      className="relative bg-[#08090c] py-8 md:py-12 text-[#edeae4]"
     >
       <div className="page-shell">
         {/* 1. Connected Pipeline Flow Inspector */}

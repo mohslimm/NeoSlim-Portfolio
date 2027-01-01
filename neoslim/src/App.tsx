@@ -116,7 +116,7 @@ function HomeHubDirectory() {
   ] as const;
 
   return (
-    <section className="border-t border-white/[0.06] bg-[#08090c] py-20 md:py-24">
+    <section className="border-t border-white/[0.06] bg-[#08090c] py-12 md:py-16">
       <div className="page-shell">
         <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
