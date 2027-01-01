@@ -34,11 +34,14 @@ export const SovereignBrandMark = memo(({
         <div className="absolute -inset-0.5 rounded-full border border-[#c5a059]/0 group-hover:border-[#c5a059]/35 group-hover:shadow-[0_0_15px_rgba(197,160,89,0.25)] transition-all duration-300 pointer-events-none" />
       </div>
 
-      {/* Brand Typography Lockup */}
+      {/* Brand Typography Lockup — matches Hero ("Mohamed" sans + italic gold "Slimani") */}
       {showText && (
         <div className="flex flex-col text-left justify-center">
-          <span className={`font-serif ${dimensions.textTitle} font-semibold tracking-[0.12em] text-[#f0ede8] group-hover:text-[#e8c77a] transition-colors leading-tight whitespace-nowrap`}>
-            MOHAMED SLIMANI
+          <span className={`font-sans ${dimensions.textTitle} font-semibold tracking-[-0.02em] text-[#edeae4] transition-colors leading-tight whitespace-nowrap`}>
+            Mohamed{' '}
+            <span className="font-serif font-normal italic pr-1 text-transparent bg-clip-text bg-gradient-to-r from-[#edeae4] via-[#e0c48f] to-[#c5a059]">
+              Slimani
+            </span>
           </span>
           <span className={`font-mono ${dimensions.textSub} text-[#c5a059] tracking-[0.22em] uppercase font-light leading-none mt-1 whitespace-nowrap opacity-90`}>
             Stepping Stones

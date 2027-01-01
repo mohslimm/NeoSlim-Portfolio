@@ -97,7 +97,7 @@ export function Hero() {
           style={{ fontSize: 'clamp(2.4rem, 6.4vw, 5.25rem)' }}
         >
           Mohamed{' '}
-          <span className="font-serif font-normal italic text-transparent bg-clip-text bg-gradient-to-r from-[#edeae4] via-[#e0c48f] to-[#c5a059]">
+          <span className="font-serif font-normal italic pr-2 text-transparent bg-clip-text bg-gradient-to-r from-[#edeae4] via-[#e0c48f] to-[#c5a059]">
             Slimani
           </span>
         </motion.h1>
