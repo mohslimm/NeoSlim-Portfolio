@@ -427,10 +427,10 @@ export const ScopeSchematic = memo(() => {
 
             <Link
               to={contactUrl}
-              className="btn-gold-cta inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.1em]"
+              className="btn-gold-cta inline-flex min-h-[46px] min-w-[250px] shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-8 text-center text-xs font-semibold uppercase tracking-[0.1em]"
             >
-              {isFr ? 'Valider ce blueprint' : 'Send this blueprint'}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span>{isFr ? 'Valider ce blueprint' : 'Send this blueprint'}</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         </div>
