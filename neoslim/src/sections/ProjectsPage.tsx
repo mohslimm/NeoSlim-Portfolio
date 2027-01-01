@@ -103,8 +103,10 @@ export function ProjectsPage() {
 
   const modalDisplayImage = selectedGalleryImg || activeProject?.image || '';
 
+  const videoCount = useMemo(() => unifiedProjects.filter((p) => Boolean(p.videoUrl)).length, [unifiedProjects]);
+
   const filters: { key: ProjectCategory | 'videos'; label: string }[] = [
-    { key: 'videos', label: language === 'fr' ? 'Démos Vidéo (11)' : 'Video Demos (11)' },
+    { key: 'videos', label: language === 'fr' ? `Démos Vidéo (${videoCount})` : `Video Demos (${videoCount})` },
     { key: 'all', label: language === 'fr' ? `Tous (${unifiedProjects.length})` : `All (${unifiedProjects.length})` },
     { key: 'development', label: language === 'fr' ? 'Développement SaaS' : 'SaaS Development' },
     { key: 'productivity', label: language === 'fr' ? 'Systèmes ERP' : 'ERP Systems' },
